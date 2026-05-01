@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOLDe5 | Create Account</title>
+    <!-- Tailwind CSS (via CDN for local dev/easy deployment) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4AF37', // Custom Premium Gold
+                        'primary-dark': '#B38728',
+                        surface: '#0B0B0B',
+                        'on-surface': '#FFFFFF',
+                        'on-surface-variant': '#A0A0A0',
+                    },
+                    fontFamily: {
+                        headline: ['Outfit', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0B0B;
+            color: #FFFFFF;
+        }
+
+        .glass-card {
+            background: rgba(17, 17, 17, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.05);
+        }
+
+        .input-field {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #D4AF37;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+            outline: none;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #F2CA50, #D4AF37, #B38728);
+            color: #0B0B0B;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-gold::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+            transform: skewX(-20deg);
+            transition: all 0.5s ease;
+        }
+
+        .btn-gold:hover::after {
+            left: 150%;
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-gold:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .spinner {
+            border: 2px solid rgba(11, 11, 11, 0.2);
+            border-left-color: #0B0B0B;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Input error state styling */
+        .input-error {
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.2) !important;
+        }
+    </style>
+</head>
+<body class="font-body min-h-screen flex flex-col relative overflow-x-hidden selection:bg-primary/30">
+
+    <!-- Global Header Placeholder -->
+    <div id="header-placeholder"></div>
+    <script>
+        // Fetch and inject the standard navigation header to keep UI consistent
+        fetch("components/header.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("header-placeholder").innerHTML = data;
+                const scripts = document.getElementById("header-placeholder").querySelectorAll("script");
+                scripts.forEach(oldScript => {
+                    const newScript = document.createElement("script");
+                    Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+                    newScript.appendChild(document.createTextNode(oldScript.innerHTML));
+                    oldScript.parentNode.replaceChild(newScript, oldScript);
+                });
+            });
+    </script>
+
+    <!-- Background Elements -->
+    <div class="fixed inset-0 pointer-events-none z-[-1]">
+        <div class="absolute top-[20%] -left-[10%] w-[500px] h-[500px] bg-[#D4AF37]/5 blur-[120px] rounded-full"></div>
+        <div class="absolute bottom-[10%] -right-[10%] w-[600px] h-[600px] bg-[#D4AF37]/5 blur-[150px] rounded-full"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex items-center justify-center p-6 mt-10 md:mt-0 relative z-10 w-full mb-10">
+        
+        <!-- Animated Reveal Container -->
+        <div class="glass-card w-full max-w-md rounded-3xl p-8 md:p-10 relative overflow-hidden transform translate-y-4 opacity-0 transition-all duration-700 ease-out" id="form-container">
+            
+            <!-- Decorative corner accent -->
+            <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#D4AF37]/30 to-transparent blur-3xl rounded-full"></div>
+
+            <div class="text-center mb-8 relative z-10">
+                <a href="index.html" class="inline-block mb-6">
+                    <h1 class="text-3xl font-black font-headline text-primary tracking-tighter drop-shadow-[0_0_10px_rgba(212,175,55,0.4)]">GOLDe5</h1>
+                </a>
+                <h2 class="text-2xl font-bold font-headline text-white mb-2">Create Account</h2>
+                <p class="text-on-surface-variant text-sm">Start your premium wealth journey.</p>
+            </div>
+
+            <!-- Error/Success Message Container -->
+            <div id="message-container" class="hidden mb-6 p-3 rounded-xl text-sm font-medium border text-center transition-all duration-300"></div>
+
+            <!-- Secure Signup Form -->
+            <form id="register-form" class="space-y-5 relative z-10" novalidate onsubmit="handleRegister(event)">
+                
+                <!-- Full Name Input -->
+                <div class="space-y-2">
+                    <label for="fullName" class="text-sm font-medium text-gray-300 flex justify-between">
+                        Full Name <span class="text-xs text-red-400 hidden" id="err-name">Required</span>
+                    </label>
+                    <div class="relative group">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-[20px] group-focus-within:text-primary transition-colors">badge</span>
+                        <input type="text" id="fullName" name="fullName" placeholder="John Doe" 
+                            class="input-field w-full h-12 rounded-xl pl-11 pr-4 text-white text-sm placeholder:text-gray-600 focus:ring-0">
+                    </div>
+                </div>
+
+                <!-- Email Input -->
+                <div class="space-y-2">
+                    <label for="email" class="text-sm font-medium text-gray-300 flex justify-between">
+                        Email Address <span class="text-xs text-red-400 hidden" id="err-email">Valid email required</span>
+                    </label>
+                    <div class="relative group">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-[20px] group-focus-within:text-primary transition-colors">mail</span>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" 
+                            class="input-field w-full h-12 rounded-xl pl-11 pr-4 text-white text-sm placeholder:text-gray-600 focus:ring-0">
+                    </div>
+                </div>
+
+                <!-- Password Input -->
+                <div class="space-y-2">
+                    <label for="password" class="text-sm font-medium text-gray-300 flex justify-between">
+                        Password <span class="text-xs text-red-400 hidden" id="err-password">Min 6 characters</span>
+                    </label>
+                    <div class="relative group">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-[20px] group-focus-within:text-primary transition-colors">lock</span>
+                        <input type="password" id="password" name="password" placeholder="Min 6 characters" 
+                            class="input-field w-full h-12 rounded-xl pl-11 pr-11 text-white text-sm placeholder:text-gray-600 focus:ring-0">
+                        <!-- Password Visibility Toggle -->
+                        <button type="button" tabindex="-1" onclick="togglePasswordVisibility()" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary transition-colors focus:outline-none">
+                            <span class="material-symbols-outlined text-[20px]" id="visibility-icon">visibility_off</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submit-btn" class="btn-gold w-full h-12 mt-2 rounded-xl font-headline font-bold text-[15px] flex items-center justify-center gap-2">
+                    <span id="btn-text">Join GOLDe5</span>
+                    <div id="btn-spinner" class="spinner hidden"></div>
+                </button>
+            </form>
+
+            <div class="mt-8 text-center relative z-10">
+                <p class="text-gray-400 text-sm">Already have an account? 
+                    <a href="login.html" class="text-primary font-bold hover:underline underline-offset-4 decoration-primary/50 transition-all">Sign In</a>
+                </p>
+            </div>
+            
+            <!-- Security Badge -->
+            <div class="mt-8 flex items-center justify-center gap-2 opacity-50 relative z-10">
+                <span class="material-symbols-outlined text-[16px] text-green-400">shield</span>
+                <span class="text-xs text-gray-400 font-medium">Your data is fully encrypted</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript Pure Implementation -->
+    <script>
+        // Trigger reveal animation on load
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const container = document.getElementById('form-container');
+                container.classList.remove('translate-y-4', 'opacity-0');
+            }, 100);
+        });
+
+        // Toggles visibility between dots and text
+        function togglePasswordVisibility() {
+            const pwdInput = document.getElementById('password');
+            const icon = document.getElementById('visibility-icon');
+            if (pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                icon.textContent = 'visibility';
+            } else {
+                pwdInput.type = 'password';
+                icon.textContent = 'visibility_off';
+            }
+        }
+
+        // Universal alert banner function
+        function showMessage(type, text) {
+            const container = document.getElementById('message-container');
+            container.textContent = text;
+            container.className = `mb-6 p-3 rounded-xl text-sm font-medium border text-center transition-all duration-300 block`;
+            
+            if (type === 'error' || type === 'email_exists') {
+                container.classList.add('bg-red-500/10', 'border-red-500/30', 'text-red-400');
+            } else {
+                container.classList.add('bg-green-500/10', 'border-green-500/30', 'text-green-400');
+            }
+        }
+
+        // Resets inline field validation errors
+        function clearFieldErrors() {
+            ['fullName', 'email', 'password'].forEach(id => {
+                document.getElementById(id).classList.remove('input-error');
+            });
+            ['err-name', 'err-email', 'err-password'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+        }
+
+        // Email regex validator
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Core submission logic
+        async function handleRegister(e) {
+            e.preventDefault();
+            clearFieldErrors();
+            document.getElementById('message-container').classList.add('hidden');
+            
+            const btn = document.getElementById('submit-btn');
+            const btnText = document.getElementById('btn-text');
+            const spinner = document.getElementById('btn-spinner');
+            
+            // Clean/Trim Inputs
+            const name = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            let hasError = false;
+
+            // 1. Validation Logic
+            if (!name) {
+                document.getElementById('fullName').classList.add('input-error');
+                document.getElementById('err-name').classList.remove('hidden');
+                hasError = true;
+            }
+            if (!email || !isValidEmail(email)) {
+                document.getElementById('email').classList.add('input-error');
+                document.getElementById('err-email').classList.remove('hidden');
+                hasError = true;
+            }
+            if (!password || password.length < 6) {
+                document.getElementById('password').classList.add('input-error');
+                document.getElementById('err-password').classList.remove('hidden');
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            // 2. Setting UI state to 'Loading'
+            btn.disabled = true;
+            btnText.textContent = 'Processing...';
+            spinner.classList.remove('hidden');
+
+            // 3. API Communication
+            try {
+                // Pointing strictly to root absolute path as requested for production
+                const response = await fetch('/signup.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                console.log("Response:", response);
+
+                const data = await response.json();
+                console.log("Data:", data);
+
+                // 4. Response Handling
+                if (response.status === 201 || data.status === 'success') {
+                    // Success!
+                    showMessage('success', 'Account created successfully! Redirecting...');
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 1500);
+
+                } else if (response.status === 409 || data.status === 'email_exists') {
+                    // Conflict
+                    showMessage('email_exists', data.message || 'This email is already registered.');
+                    document.getElementById('email').classList.add('input-error');
+                    
+                    // Reset Button
+                    btn.disabled = false;
+                    btnText.textContent = 'Join GOLDe5';
+                    spinner.classList.add('hidden');
+
+                } else {
+                    // Other server errors
+                    showMessage('error', data.message || 'Failed to create account. Please try again.');
+                    
+                    // Reset Button
+                    btn.disabled = false;
+                    btnText.textContent = 'Join GOLDe5';
+                    spinner.classList.add('hidden');
+                }
+
+            } catch (error) {
+                console.error("Signup Fetch Error:", error);
+                showMessage('error', 'Network error. Attempt to connect to the server failed.');
+                
+                // Reset Button
+                btn.disabled = false;
+                btnText.textContent = 'Join GOLDe5';
+                spinner.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

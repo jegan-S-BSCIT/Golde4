@@ -120,7 +120,7 @@
 
         .hero-section {
             position: relative;
-            background: url('assets/images/hero/hero-gold-lion.webp') center/cover no-repeat;
+            background: #111;
         }
 
         .hero-section::before {
@@ -345,12 +345,23 @@
         <section
             class="hero-section relative min-h-[90vh] md:min-h-[850px] flex flex-col items-center justify-center overflow-hidden">
 
-            <!-- Background handled by .hero-section CSS -->
+            <!-- Cinematic Video Background (Scaled slightly to crop watermark out of bounds) -->
+            <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-60 mix-blend-screen scale-[1.05] translate-x-[5%] blur-[2px]" style="z-index: 0;">
+                <source src="assets/videos/hero-lion.mp4" type="video/mp4">
+            </video>
+
+            <!-- Premium Gradient Overlays -->
             <div class="absolute inset-0 w-full h-full z-0 pointer-events-none">
-                <!-- Vignette Edge Shadow -->
-                <div
-                    class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_40%,_rgba(0,0,0,0.8)_100%)] pointer-events-none z-20">
-                </div>
+                <!-- Inner Vignette Edge Shadow -->
+                <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_40%,_rgba(0,0,0,0.8)_100%)] pointer-events-none z-20"></div>
+                
+                <!-- Left-to-Right Reading Gradient -->
+                <div class="absolute inset-0 w-full md:w-[70%] bg-gradient-to-r from-[#0B0B0B] via-[#0B0B0B]/90 to-transparent z-10 pointer-events-none"></div>
+                <!-- Bottom Fade (Blends seamlessly into the black background below) -->
+                <div class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-[#131313] via-[#131313]/90 to-transparent z-20 pointer-events-none"></div>
+                
+                <!-- Targeted Bottom-Right Blackout for extra watermark safety -->
+                <div class="absolute -bottom-10 -right-10 w-96 h-48 bg-[#131313] blur-3xl z-20 pointer-events-none opacity-90 rounded-full"></div>
             </div>
 
             <!-- Massive ambient gold glow radiating from the center -->
@@ -401,14 +412,14 @@
                 </style>
 
                 <!-- Left Content -->
-                <div class="flex flex-col items-start text-left z-30 relative">
+                <div class="flex flex-col items-start text-left z-30 relative w-full md:w-[55%] lg:w-[50%]">
                     <!-- Contrast enhancer for text over video -->
                     <div
                         class="absolute -inset-16 bg-[radial-gradient(ellipse_at_center,_rgba(0,0,0,0.65)_0%,_transparent_70%)] blur-2xl pointer-events-none z-[-1]">
                     </div>
 
                     <!-- Pre-Headline Badge -->
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 backdrop-blur-md mb-6 opacity-0"
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#D4AF37]/10 to-transparent border border-[#D4AF37]/20 backdrop-blur-sm mb-6 opacity-0"
                         style="animation: slideInLeftHero 0.8s ease-out forwards;">
                         <span
                             class="w-2 h-2 rounded-full bg-[#D4AF37] animate-[pulse_2s_ease-in-out_infinite] shadow-[0_0_8px_#D4AF37]"></span>
@@ -418,7 +429,7 @@
                     </div>
 
                     <!-- Striking Headline -->
-                    <h1 class="font-headline font-black tracking-tighter leading-[1.05] text-6xl md:text-7xl lg:text-[6rem] mb-6 text-white drop-shadow-[0_0_20px_rgba(0,0,0,0.8)] opacity-0 select-none"
+                    <h1 class="font-headline font-black tracking-tighter leading-[1.05] text-5xl md:text-7xl lg:text-[5.5rem] mb-6 text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)] leading-[1.1] tracking-[-0.02em] opacity-0 select-none"
                         style="animation: slideInLeftHero 0.8s ease-out 0.1s forwards;">
                         Money Meets <br />
                         <span
@@ -427,16 +438,16 @@
                     </h1>
 
                     <!-- Elegant Tagline -->
-                    <p class="text-[#E7DFBA]/90 text-xl md:text-2xl font-body font-light max-w-lg mb-10 drop-shadow-lg opacity-0 leading-relaxed"
+                    <p class="text-white/70 text-lg md:text-xl lg:text-[22px] font-body font-light max-w-[90%] md:max-w-md mb-12 mt-2 opacity-0 leading-relaxed tracking-wide"
                         style="animation: slideInLeftHero 0.8s ease-out 0.3s forwards;">
-                        Save in Gold. <strong class="text-white font-semibold">Grow in Grams.</strong>
+                        Turn Every Rupee Into <strong class="text-white font-semibold">Precious Metals.</strong>
                     </p>
 
                     <!-- Dual CTAs -->
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 opacity-0 w-full sm:w-auto"
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6 opacity-0 w-full sm:w-auto"
                         style="animation: riseUpHero 0.8s ease-out 0.5s forwards;">
                         <a href="coins-bars.html"
-                            class="group relative inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#D4AF37] to-[#B38728] text-[#050505] px-8 py-4 rounded-xl font-headline font-bold text-lg hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] transition-all duration-300 overflow-hidden w-full sm:w-auto">
+                            class="group relative inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#D4AF37] to-[#B38728] text-[#0B0B0B] px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl font-headline font-bold text-base sm:text-lg shadow-[0_0_15px_rgba(212,175,55,0.4)] hover:shadow-[0_0_25px_rgba(212,175,55,0.7)] hover:-translate-y-1 transition-all duration-300 overflow-hidden w-full sm:w-auto justify-center">
                             <div
                                 class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out">
                             </div>
@@ -446,43 +457,11 @@
                         </a>
 
                         <a href="gold-sip.html"
-                            class="group inline-flex items-center justify-center gap-2 bg-[#111]/40 border border-[#D4AF37]/30 backdrop-blur-md text-white px-8 py-4 rounded-xl font-headline font-medium text-lg hover:bg-white/10 hover:border-[#D4AF37]/60 transition-all duration-300 w-full sm:w-auto">
+                            class="group inline-flex items-center justify-center gap-2 bg-transparent border-2 border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0B0B] backdrop-blur-md px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl font-headline font-semibold text-base sm:text-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] w-full sm:w-auto justify-center">
                             <span
-                                class="material-symbols-outlined text-[#D4AF37] group-hover:rotate-12 transition-transform text-[22px]">payments</span>
+                                class="material-symbols-outlined text-[#D4AF37] group-hover:rotate-12 transition-transform text-[22px] group-hover:text-[#0B0B0B]">payments</span>
                             Start SIP
                         </a>
-                    </div>
-
-                    <!-- Social / Trust Proof -->
-                    <div class="mt-14 flex items-center gap-5 opacity-0"
-                        style="animation: slideInLeftHero 0.8s ease-out 0.7s forwards;">
-                        <div class="flex -space-x-3">
-                            <img decoding="async" loading="lazy" class="w-10 h-10 rounded-full border-2 border-[#131313] shadow-md object-cover"
-                                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80"
-                                alt="Investor">
-                            <img decoding="async" loading="lazy" class="w-10 h-10 rounded-full border-2 border-[#131313] shadow-md object-cover"
-                                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=100&q=80"
-                                alt="Investor">
-                            <div
-                                class="w-10 h-10 rounded-full border-2 border-[#131313] bg-gradient-to-br from-[#1c1b1b] to-[#0A0A0A] flex items-center justify-center text-[10px] font-black text-[#D4AF37] tracking-tighter shadow-md">
-                                +5k.
-                            </div>
-                        </div>
-                        <div class="flex flex-col text-sm border-l border-white/20 pl-5">
-                            <div class="flex text-[#F2CA50] text-[15px]">
-                                <span
-                                    class="material-symbols-outlined !text-[16px] drop-shadow-[0_0_5px_rgba(242,202,80,0.5)]">star</span>
-                                <span
-                                    class="material-symbols-outlined !text-[16px] drop-shadow-[0_0_5px_rgba(242,202,80,0.5)]">star</span>
-                                <span
-                                    class="material-symbols-outlined !text-[16px] drop-shadow-[0_0_5px_rgba(242,202,80,0.5)]">star</span>
-                                <span
-                                    class="material-symbols-outlined !text-[16px] drop-shadow-[0_0_5px_rgba(242,202,80,0.5)]">star</span>
-                                <span
-                                    class="material-symbols-outlined !text-[16px] drop-shadow-[0_0_5px_rgba(242,202,80,0.5)]">star</span>
-                            </div>
-                            <span class="text-white/70 font-semibold text-xs tracking-wide">Trusted Investors</span>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -491,12 +470,12 @@
         <section class="py-32 bg-surface-container-lowest overflow-hidden">
             <div class="max-w-[1200px] mx-auto px-5">
                 <div class="mb-24 text-center">
-                    <h2 class="text-4xl md:text-6xl font-black font-headline tracking-tighter mb-4 text-on-surface">
+                    <h2 class="text-4xl md:text-6xl font-black font-headline tracking-tighter mb-4 text-transparent bg-clip-text bg-gradient-to-r from-[#F2CA50] via-[#D4AF37] to-[#B38728] drop-shadow-[0_0_15px_rgba(212,175,55,0.4)]">
                         Explore Our Products</h2>
                     <!-- Removed distinct ways text securely -->
                 </div>
 
-                <div class="space-y-24 md:space-y-32">
+                <div class="space-y-20 md:space-y-32">
 
                     <!-- Gold SIP (Digital Dashboard Illustration) -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center group">
@@ -506,8 +485,7 @@
                             class="product-card relative shadow-[0_0_40px_rgba(212,175,55,0.15)] group-hover:shadow-[0_0_60px_rgba(212,175,55,0.25)] transition-all duration-500 border border-white/5">
                             <div class="aspect-video md:aspect-[4/3] bg-[#111] relative">
                                 <picture>
-                                    <source srcset="assets/images/products/gold-sip-dashboard.webp" type="image/webp">
-                                    <img decoding="async" src="assets/images/products/gold-sip-dashboard.jpg"
+                                    <img decoding="async" src="assets/images/products/gold-sip-hourglass.png"
                                         alt="Gold SIP Systematic Investment Plan Dashboard" loading="lazy"
                                         class="w-full h-full product-img">
                                 </picture>
@@ -518,12 +496,12 @@
                         </div>
 
                         <!-- Right Side: Content -->
-                        <div class="space-y-6 flex flex-col justify-center">
-                            <h3 class="text-4xl font-headline font-bold text-on-surface">Gold SIP</h3>
+                        <div class="space-y-5 flex flex-col justify-center p-4 md:p-8 bg-[#111]/30 rounded-2xl border border-white/5 backdrop-blur-md shadow-lg">
+                            <h3 class="text-3xl md:text-4xl font-headline font-bold text-white tracking-tight">Gold SIP</h3>
                             <p class="text-on-surface-variant text-lg font-light leading-relaxed">Invest in gold
                                 systematically with flexible daily, weekly, or monthly plans.</p>
                             <a href="gold-sip.html"
-                                class="inline-flex items-center w-max gap-3 text-[#111] bg-gradient-to-r from-[#F2CA50] to-[#B38728] px-8 py-4 rounded-xl font-headline font-bold text-lg hover:brightness-110 hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all duration-300 group/btn">
+                                class="inline-flex items-center w-full md:w-max justify-center gap-3 text-[#111] bg-gradient-to-r from-[#F2CA50] to-[#B38728] px-8 py-4 rounded-xl font-headline font-bold text-lg hover:brightness-110 hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all duration-300 group/btn">
                                 Start Investing
                                 <span
                                     class="material-symbols-outlined font-bold transform group-hover/btn:translate-x-1.5 transition-transform">arrow_forward</span>
@@ -533,13 +511,13 @@
 
                     <!-- Coins & Bars (Text Left, Image Right) -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center group">
-                        <div class="space-y-6 md:pr-8 order-2 md:order-1">
-                            <h3 class="text-4xl font-headline font-bold text-on-surface">Coins &amp; Bars</h3>
+                        <div class="space-y-5 md:pr-8 order-2 md:order-1 p-4 md:p-8 bg-[#111]/30 rounded-2xl border border-white/5 backdrop-blur-md shadow-lg">
+                            <h3 class="text-3xl md:text-4xl font-headline font-bold text-white tracking-tight">Coins &amp; Bars</h3>
                             <p class="text-on-surface-variant text-lg font-light leading-relaxed">Hallmarked 24K
                                 physical assets. Securely minted GOLDe5 authentic gold bars, fully insured delivery
                                 directly to your doorstep, or institutional vaulting options.</p>
                             <a href="coins-bars.html"
-                                class="inline-flex items-center gap-3 text-[#111] bg-[#D4AF37] px-8 py-4 rounded-xl font-headline font-bold text-lg hover:brightness-110 hover:scale-105 transition-all shadow-[0_0_20px_rgba(212,175,55,0.3)]">Shop
+                                class="inline-flex items-center justify-center w-full md:w-max gap-3 text-[#111] bg-[#D4AF37] px-8 py-4 rounded-xl font-headline font-bold text-lg hover:brightness-110 hover:scale-105 transition-all shadow-[0_0_20px_rgba(212,175,55,0.3)]">Shop
                                 Bullion <span class="material-symbols-outlined">arrow_forward</span></a>
                         </div>
                         <div
@@ -574,26 +552,26 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="space-y-6 md:pl-8">
-                            <h3 class="text-4xl font-headline font-bold text-on-surface">Gift Voucher</h3>
+                        <div class="space-y-5 md:pl-8 p-4 md:p-8 bg-[#111]/30 rounded-2xl border border-white/5 backdrop-blur-md shadow-lg">
+                            <h3 class="text-3xl md:text-4xl font-headline font-bold text-white tracking-tight">Gift Voucher</h3>
                             <p class="text-on-surface-variant text-lg font-light leading-relaxed">The ultimate gift of
                                 appreciating value. Send instant digital gold vouchers to your loved ones for weddings,
                                 birthdays, and milestones.</p>
                             <a href="gift-voucher.html"
-                                class="inline-flex items-center gap-3 text-[#111] bg-[#D4AF37] px-8 py-4 rounded-xl font-headline font-bold text-lg hover:brightness-110 hover:scale-105 transition-all shadow-[0_0_20px_rgba(212,175,55,0.3)]">Send
+                                class="inline-flex items-center justify-center w-full md:w-max gap-3 text-[#111] bg-[#D4AF37] px-8 py-4 rounded-xl font-headline font-bold text-lg hover:brightness-110 hover:scale-105 transition-all shadow-[0_0_20px_rgba(212,175,55,0.3)]">Send
                                 a Gift <span class="material-symbols-outlined">arrow_forward</span></a>
                         </div>
                     </div>
 
                     <!-- Gold Schemes (Text Left, Image Right) -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center group">
-                        <div class="space-y-6 md:pr-8 order-2 md:order-1">
-                            <h3 class="text-4xl font-headline font-bold text-on-surface">Gold Schemes</h3>
+                        <div class="space-y-5 md:pr-8 order-2 md:order-1 p-4 md:p-8 bg-[#111]/30 rounded-2xl border border-white/5 backdrop-blur-md shadow-lg">
+                            <h3 class="text-3xl md:text-4xl font-headline font-bold text-white tracking-tight">Gold Schemes</h3>
                             <p class="text-on-surface-variant text-lg font-light leading-relaxed">Exclusive bespoke
                                 jewelry accumulation schemes. Enjoy bonus payouts, fixed return benefits, and maximize
                                 your savings effortlessly.</p>
                             <a href="jewel-scheme.html"
-                                class="inline-flex items-center gap-3 text-[#111] bg-[#D4AF37] px-8 py-4 rounded-xl font-headline font-bold text-lg hover:brightness-110 hover:scale-105 transition-all shadow-[0_0_20px_rgba(212,175,55,0.3)]">Explore
+                                class="inline-flex items-center justify-center w-full md:w-max gap-3 text-[#111] bg-[#D4AF37] px-8 py-4 rounded-xl font-headline font-bold text-lg hover:brightness-110 hover:scale-105 transition-all shadow-[0_0_20px_rgba(212,175,55,0.3)]">Explore
                                 Plans <span class="material-symbols-outlined">arrow_forward</span></a>
                         </div>
                         <div
@@ -632,228 +610,261 @@
                             class="text-transparent bg-clip-text bg-gradient-to-r from-[#F2CA50] via-[#D4AF37] to-[#B38728] drop-shadow-[0_0_15px_rgba(212,175,55,0.4)]">100
                             Years</span> of Gold Prices in India
                     </h2>
-                    <p
+                                        <p
                         class="text-[#E7DFBA] opacity-80 text-sm md:text-base tracking-widest uppercase font-semibold mt-4">
-                        (Approx. 24K price per 10 grams)
+                        (~ Approx. 24K price per 10 grams)
                     </p>
                     <div
                         class="w-32 h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mt-8 opacity-60 rounded-full">
                     </div>
                 </div>
-                <!-- Wide Cinematic Bar Chart -->
-                <div
-                    class="bg-[#0E1628]/40 p-4 md:p-10 lg:p-16 rounded-[2rem] shadow-2xl border border-white/5 relative glass-card w-full overflow-hidden box-border">
-                    <div class="absolute top-8 left-8 md:left-10 flex flex-col z-20 opacity-0 pointer-events-none"
-                        style="animation: slideInLeftHero 0.8s ease-out 0.2s forwards;">
-                        <div class="flex items-center gap-3">
-                            <span
-                                class="w-2.5 h-2.5 rounded-full bg-[#D4AF37] animate-pulse shadow-[0_0_10px_#D4AF37]"></span>
-                            <h3
-                                class="text-white font-headline font-bold text-[28px] md:text-[32px] tracking-tight leading-none drop-shadow-[0_0_15px_rgba(212,175,55,0.4)] m-0">
+                
+                                                                                <!-- Premium Bar Chart Redesign -->
+                <div class="mt-12 w-full max-w-[1200px] mx-auto bg-gradient-to-br from-[#0B0B0B] to-[#0F172A] border border-[#D4AF37]/20 rounded-3xl p-6 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative z-0">
+                    
+                    <!-- Title Section -->
+                    <div class="mb-6 md:mb-10 text-left relative z-20">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#D4AF37] animate-pulse shadow-[0_0_10px_#D4AF37]"></span>
+                            <h3 class="text-white font-headline font-bold text-xl md:text-3xl tracking-tight leading-none drop-shadow-md m-0">
                                 Gold Growth Over Time
                             </h3>
                         </div>
-                        <div
-                            class="w-[60px] h-[2px] bg-[#D4AF37] rounded-full shadow-[0_0_8px_#D4AF37] mt-[6px] mb-[8px] ml-[22px]">
-                        </div>
-                        <p
-                            class="text-[#B0B0B0] font-body text-[14px] md:text-[16px] leading-[1.4] m-0 ml-[22px] max-w-sm">
-                            A visual representation of gold price trends in India (1925–2026)
+                        <p class="text-[#B0B0B0]/80 font-body text-xs md:text-base ml-5 md:ml-5 max-w-sm">
+                            A visual representation of gold price trends (1925–2026)
                         </p>
                     </div>
-                    <div class="h-[500px] md:h-[600px] flex items-end justify-between gap-1 md:gap-4 px-0 pb-16 border-b border-white/10 mt-6 pt-20 relative w-full box-border overflow-x-auto overflow-y-hidden snap-x md:overflow-hidden"
-                        id="chart-container">
-                        <!-- 1925 -->
-                        <div class="flex-1 min-w-[30px] md:min-w-[40px] snap-center flex flex-col items-center relative h-full justify-end cursor-pointer bar-item"
-                            onclick="activateBar(this)" onmouseenter="activateBar(this)"
-                            onmouseleave="deactivateBar(this)">
-                            <div class="w-full bullion-gradient rounded-t-sm bar-transition bar-visual relative flex justify-center origin-bottom"
-                                style="height: 0%;" data-height="0.5%">
-                                <div class="absolute bottom-full mb-[10px] opacity-0 transform -translate-x-1/2 left-1/2 translate-y-3 transition-all duration-300 z-40 tooltip bg-[#D4AF37] text-black text-[10px] md:text-sm px-3 md:px-4 py-1.5 rounded-full shadow-lg pointer-events-none font-bold"
-                                    style="width: max-content; white-space: nowrap; text-align: center;">₹18 (1925)
+
+                    <!-- Inner Chart Container -->
+                    <div class="relative z-10 w-full pt-16 md:pt-[60px] pb-4 md:pb-0 pr-4 md:pr-[40px]">
+                        <style>
+                            .bar-unified {
+                                background: linear-gradient(to top, #D4AF37, #FFD700, #FFF2B0);
+                                transition: all 0.3s ease-out;
+                            }
+                            
+                            .hover-group:hover .bar-unified {
+                                filter: brightness(1.3) drop-shadow(0 0 10px rgba(212,175,55,0.4));
+                                transform: scaleY(1.03);
+                                transform-origin: bottom;
+                            }
+
+                            .hover-tooltip {
+                                opacity: 0;
+                                transform: translate(-50%, 10px);
+                                transition: all 0.3s ease-out;
+                                pointer-events: none;
+                            }
+                            
+                            .hover-group:hover .hover-tooltip {
+                                opacity: 1;
+                                transform: translate(-50%, -10px);
+                            }
+                            
+                            @keyframes barRiseUp {
+                                from { height: 0; opacity: 0; }
+                                to { opacity: 1; }
+                            }
+                        </style>
+                        
+                        <!-- REMOVED min-w-[800px] and overflow-x-auto to eliminate scrolling.
+                             ADDED pt-10 spacing and changed 2026 to 90% height so the label perfectly fits inside the container! -->
+                        <div class="flex items-end justify-between w-full h-[350px] md:h-[400px] gap-1 md:gap-4 mt-4 px-2 border-b border-white/20 relative">
+                        
+                            <!-- 1925 -->
+                            <div class="hover-group flex flex-col items-center flex-1 justify-end relative cursor-pointer group h-[calc(100%+35px)]">
+                                <div class="w-full max-w-[20px] md:max-w-[45px] rounded-t-md md:rounded-t-[10px] bar-unified opacity-[0.3]" style="height: 5%; animation: barRiseUp 1s ease-out forwards;">
+                                    <div class="hover-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 whitespace-nowrap">
+                                       <div class="bg-[#111] border border-[#D4AF37]/50 px-2 md:px-3 py-1 md:py-1.5 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.8),_0_0_10px_rgba(212,175,55,0.2)]">
+                                            <span class="text-[#D4AF37] font-bold text-[9px] md:text-xs tracking-wider"><span class="opacity-60 font-light">~</span>₹18</span>
+                                       </div>
+                                       <div class="w-0 h-0 border-l-[4px] md:border-l-[5px] border-l-transparent border-r-[4px] md:border-r-[5px] border-r-transparent border-t-[4px] md:border-t-[5px] border-t-[#D4AF37]/50 absolute -bottom-[4px] text-center md:-bottom-[5px] left-1/2 -translate-x-1/2"></div>
+                                    </div>
                                 </div>
+                                <span class="text-white/40 text-[8px] md:text-xs font-semibold mt-auto absolute -bottom-[22px] md:-bottom-8 tracking-widest transition-colors group-hover:text-white transform -rotate-45 md:rotate-0 origin-top-left md:origin-center">1925</span>
                             </div>
-                            <span
-                                class="absolute -bottom-8 text-[10px] text-primary font-bold tracking-tighter drop-shadow-[0_0_8px_rgba(242,202,80,0.8)] year-label transition-opacity duration-300">1925</span>
-                        </div>
-                        <!-- 1935 -->
-                        <div class="flex-1 min-w-[30px] md:min-w-[40px] snap-center flex flex-col items-center relative h-full justify-end cursor-pointer bar-item"
-                            onclick="activateBar(this)" onmouseenter="activateBar(this)"
-                            onmouseleave="deactivateBar(this)">
-                            <div class="w-full bullion-gradient rounded-t-sm bar-transition bar-visual relative flex justify-center origin-bottom"
-                                style="height: 0%;" data-height="0.8%">
-                                <div class="absolute bottom-full mb-[10px] opacity-0 transform -translate-x-1/2 left-1/2 translate-y-3 transition-all duration-300 z-40 tooltip bg-[#D4AF37] text-black text-[10px] md:text-sm px-3 md:px-4 py-1.5 rounded-full shadow-lg pointer-events-none font-bold"
-                                    style="width: max-content; white-space: nowrap; text-align: center;">₹32 (1935)
+
+                            <!-- 1935 -->
+                            <div class="hover-group flex flex-col items-center flex-1 justify-end relative cursor-pointer group h-[calc(100%+35px)]">
+                                <div class="w-full max-w-[20px] md:max-w-[45px] rounded-t-md md:rounded-t-[10px] bar-unified opacity-[0.3]" style="height: 6%; animation: barRiseUp 1s ease-out 0.1s forwards;">
+                                    <div class="hover-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 whitespace-nowrap">
+                                       <div class="bg-[#111] border border-[#D4AF37]/50 px-2 md:px-3 py-1 md:py-1.5 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.8),_0_0_10px_rgba(212,175,55,0.2)]">
+                                            <span class="text-[#D4AF37] font-bold text-[9px] md:text-xs tracking-wider"><span class="opacity-60 font-light">~</span>₹32</span>
+                                       </div>
+                                       <div class="w-0 h-0 border-l-[4px] md:border-l-[5px] border-l-transparent border-r-[4px] md:border-r-[5px] border-r-transparent border-t-[4px] md:border-t-[5px] border-t-[#D4AF37]/50 absolute -bottom-[4px] text-center md:-bottom-[5px] left-1/2 -translate-x-1/2"></div>
+                                    </div>
                                 </div>
+                                <span class="text-white/40 text-[8px] md:text-xs font-semibold mt-auto absolute -bottom-[22px] md:-bottom-8 tracking-widest transition-colors group-hover:text-white transform -rotate-45 md:rotate-0 origin-top-left md:origin-center">1935</span>
                             </div>
-                            <span
-                                class="absolute -bottom-8 text-[10px] text-primary font-bold tracking-tighter drop-shadow-[0_0_8px_rgba(242,202,80,0.8)] year-label transition-opacity duration-300">1935</span>
-                        </div>
-                        <!-- 1945 -->
-                        <div class="flex-1 min-w-[30px] md:min-w-[40px] snap-center flex flex-col items-center relative h-full justify-end cursor-pointer bar-item"
-                            onclick="activateBar(this)" onmouseenter="activateBar(this)"
-                            onmouseleave="deactivateBar(this)">
-                            <div class="w-full bullion-gradient rounded-t-sm bar-transition bar-visual relative flex justify-center origin-bottom"
-                                style="height: 0%;" data-height="1.2%">
-                                <div class="absolute bottom-full mb-[10px] opacity-0 transform -translate-x-1/2 left-1/2 translate-y-3 transition-all duration-300 z-40 tooltip bg-[#D4AF37] text-black text-[10px] md:text-sm px-3 md:px-4 py-1.5 rounded-full shadow-lg pointer-events-none font-bold"
-                                    style="width: max-content; white-space: nowrap; text-align: center;">₹88 (1945)
+
+                            <!-- 1945 -->
+                            <div class="hover-group flex flex-col items-center flex-1 justify-end relative cursor-pointer group h-[calc(100%+35px)]">
+                                <div class="w-full max-w-[20px] md:max-w-[45px] rounded-t-md md:rounded-t-[10px] bar-unified opacity-[0.4]" style="height: 8%; animation: barRiseUp 1s ease-out 0.2s forwards;">
+                                    <div class="hover-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 whitespace-nowrap">
+                                       <div class="bg-[#111] border border-[#D4AF37]/50 px-2 md:px-3 py-1 md:py-1.5 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.8),_0_0_10px_rgba(212,175,55,0.2)]">
+                                            <span class="text-[#D4AF37] font-bold text-[9px] md:text-xs tracking-wider"><span class="opacity-60 font-light">~</span>₹88</span>
+                                       </div>
+                                       <div class="w-0 h-0 border-l-[4px] md:border-l-[5px] border-l-transparent border-r-[4px] md:border-r-[5px] border-r-transparent border-t-[4px] md:border-t-[5px] border-t-[#D4AF37]/50 absolute -bottom-[4px] text-center md:-bottom-[5px] left-1/2 -translate-x-1/2"></div>
+                                    </div>
                                 </div>
+                                <span class="text-white/40 text-[8px] md:text-xs font-semibold mt-auto absolute -bottom-[22px] md:-bottom-8 tracking-widest transition-colors group-hover:text-white transform -rotate-45 md:rotate-0 origin-top-left md:origin-center">1945</span>
                             </div>
-                            <span
-                                class="absolute -bottom-8 text-[10px] text-primary font-bold tracking-tighter drop-shadow-[0_0_8px_rgba(242,202,80,0.8)] year-label transition-opacity duration-300">1945</span>
-                        </div>
-                        <!-- 1955 -->
-                        <div class="flex-1 min-w-[30px] md:min-w-[40px] snap-center flex flex-col items-center relative h-full justify-end cursor-pointer bar-item"
-                            onclick="activateBar(this)" onmouseenter="activateBar(this)"
-                            onmouseleave="deactivateBar(this)">
-                            <div class="w-full bullion-gradient rounded-t-sm bar-transition bar-visual relative flex justify-center origin-bottom"
-                                style="height: 0%;" data-height="1.0%">
-                                <div class="absolute bottom-full mb-[10px] opacity-0 transform -translate-x-1/2 left-1/2 translate-y-3 transition-all duration-300 z-40 tooltip bg-[#D4AF37] text-black text-[10px] md:text-sm px-3 md:px-4 py-1.5 rounded-full shadow-lg pointer-events-none font-bold"
-                                    style="width: max-content; white-space: nowrap; text-align: center;">₹63 (1955)
+
+                            <!-- 1955 -->
+                            <div class="hover-group flex flex-col items-center flex-1 justify-end relative cursor-pointer group h-[calc(100%+35px)]">
+                                <div class="w-full max-w-[20px] md:max-w-[45px] rounded-t-md md:rounded-t-[10px] bar-unified opacity-[0.4]" style="height: 7%; animation: barRiseUp 1s ease-out 0.3s forwards;">
+                                    <div class="hover-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 whitespace-nowrap">
+                                       <div class="bg-[#111] border border-[#D4AF37]/50 px-2 md:px-3 py-1 md:py-1.5 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.8),_0_0_10px_rgba(212,175,55,0.2)]">
+                                            <span class="text-[#D4AF37] font-bold text-[9px] md:text-xs tracking-wider"><span class="opacity-60 font-light">~</span>₹63</span>
+                                       </div>
+                                       <div class="w-0 h-0 border-l-[4px] md:border-l-[5px] border-l-transparent border-r-[4px] md:border-r-[5px] border-r-transparent border-t-[4px] md:border-t-[5px] border-t-[#D4AF37]/50 absolute -bottom-[4px] text-center md:-bottom-[5px] left-1/2 -translate-x-1/2"></div>
+                                    </div>
                                 </div>
+                                <span class="text-white/40 text-[8px] md:text-xs font-semibold mt-auto absolute -bottom-[22px] md:-bottom-8 tracking-widest transition-colors group-hover:text-white transform -rotate-45 md:rotate-0 origin-top-left md:origin-center">1955</span>
                             </div>
-                            <span
-                                class="absolute -bottom-8 text-[10px] text-primary font-bold tracking-tighter drop-shadow-[0_0_8px_rgba(242,202,80,0.8)] year-label transition-opacity duration-300">1955</span>
-                        </div>
-                        <!-- 1965 -->
-                        <div class="flex-1 min-w-[30px] md:min-w-[40px] snap-center flex flex-col items-center relative h-full justify-end cursor-pointer bar-item"
-                            onclick="activateBar(this)" onmouseenter="activateBar(this)"
-                            onmouseleave="deactivateBar(this)">
-                            <div class="w-full bullion-gradient rounded-t-sm bar-transition bar-visual relative flex justify-center origin-bottom"
-                                style="height: 0%;" data-height="1.1%">
-                                <div class="absolute bottom-full mb-[10px] opacity-0 transform -translate-x-1/2 left-1/2 translate-y-3 transition-all duration-300 z-40 tooltip bg-[#D4AF37] text-black text-[10px] md:text-sm px-3 md:px-4 py-1.5 rounded-full shadow-lg pointer-events-none font-bold"
-                                    style="width: max-content; white-space: nowrap; text-align: center;">₹71 (1965)
+
+                            <!-- 1965 -->
+                            <div class="hover-group flex flex-col items-center flex-1 justify-end relative cursor-pointer group h-[calc(100%+35px)]">
+                                <div class="w-full max-w-[20px] md:max-w-[45px] rounded-t-md md:rounded-t-[10px] bar-unified opacity-[0.5]" style="height: 8%; animation: barRiseUp 1s ease-out 0.4s forwards;">
+                                    <div class="hover-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 whitespace-nowrap">
+                                       <div class="bg-[#111] border border-[#D4AF37]/50 px-2 md:px-3 py-1 md:py-1.5 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.8),_0_0_10px_rgba(212,175,55,0.2)]">
+                                            <span class="text-[#D4AF37] font-bold text-[9px] md:text-xs tracking-wider"><span class="opacity-60 font-light">~</span>₹71</span>
+                                       </div>
+                                       <div class="w-0 h-0 border-l-[4px] md:border-l-[5px] border-l-transparent border-r-[4px] md:border-r-[5px] border-r-transparent border-t-[4px] md:border-t-[5px] border-t-[#D4AF37]/50 absolute -bottom-[4px] text-center md:-bottom-[5px] left-1/2 -translate-x-1/2"></div>
+                                    </div>
                                 </div>
+                                <span class="text-white/40 text-[8px] md:text-xs font-semibold mt-auto absolute -bottom-[22px] md:-bottom-8 tracking-widest transition-colors group-hover:text-white transform -rotate-45 md:rotate-0 origin-top-left md:origin-center">1965</span>
                             </div>
-                            <span
-                                class="absolute -bottom-8 text-[10px] text-primary font-bold tracking-tighter drop-shadow-[0_0_8px_rgba(242,202,80,0.8)] year-label transition-opacity duration-300">1965</span>
-                        </div>
-                        <!-- 1970 -->
-                        <div class="flex-1 min-w-[30px] md:min-w-[40px] snap-center flex flex-col items-center relative h-full justify-end cursor-pointer bar-item"
-                            onclick="activateBar(this)" onmouseenter="activateBar(this)"
-                            onmouseleave="deactivateBar(this)">
-                            <div class="w-full bullion-gradient rounded-t-sm bar-transition bar-visual relative flex justify-center origin-bottom"
-                                style="height: 0%;" data-height="2.0%">
-                                <div class="absolute bottom-full mb-[10px] opacity-0 transform -translate-x-1/2 left-1/2 translate-y-3 transition-all duration-300 z-40 tooltip bg-[#D4AF37] text-black text-[10px] md:text-sm px-3 md:px-4 py-1.5 rounded-full shadow-lg pointer-events-none font-bold"
-                                    style="width: max-content; white-space: nowrap; text-align: center;">₹184 (1970)
+
+                            <!-- 1970 -->
+                            <div class="hover-group flex flex-col items-center flex-1 justify-end relative cursor-pointer group h-[calc(100%+35px)]">
+                                <div class="w-full max-w-[20px] md:max-w-[45px] rounded-t-md md:rounded-t-[10px] bar-unified opacity-[0.5]" style="height: 10%; animation: barRiseUp 1s ease-out 0.5s forwards;">
+                                    <div class="hover-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 whitespace-nowrap">
+                                       <div class="bg-[#111] border border-[#D4AF37]/50 px-2 md:px-3 py-1 md:py-1.5 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.8),_0_0_10px_rgba(212,175,55,0.2)]">
+                                            <span class="text-[#D4AF37] font-bold text-[9px] md:text-xs tracking-wider"><span class="opacity-60 font-light">~</span>₹184</span>
+                                       </div>
+                                       <div class="w-0 h-0 border-l-[4px] md:border-l-[5px] border-l-transparent border-r-[4px] md:border-r-[5px] border-r-transparent border-t-[4px] md:border-t-[5px] border-t-[#D4AF37]/50 absolute -bottom-[4px] text-center md:-bottom-[5px] left-1/2 -translate-x-1/2"></div>
+                                    </div>
                                 </div>
+                                <span class="text-white/50 text-[8px] md:text-xs font-semibold mt-auto absolute -bottom-[22px] md:-bottom-8 tracking-widest transition-colors group-hover:text-white transform -rotate-45 md:rotate-0 origin-top-left md:origin-center">1970</span>
                             </div>
-                            <span
-                                class="absolute -bottom-8 text-[10px] text-primary font-bold tracking-tighter drop-shadow-[0_0_8px_rgba(242,202,80,0.8)] year-label transition-opacity duration-300">1970</span>
-                        </div>
-                        <!-- 1980 -->
-                        <div class="flex-1 min-w-[30px] md:min-w-[40px] snap-center flex flex-col items-center relative h-full justify-end cursor-pointer bar-item"
-                            onclick="activateBar(this)" onmouseenter="activateBar(this)"
-                            onmouseleave="deactivateBar(this)">
-                            <div class="w-full bullion-gradient rounded-t-sm bar-transition bar-visual relative flex justify-center origin-bottom"
-                                style="height: 0%;" data-height="4.0%">
-                                <div class="absolute bottom-full mb-[10px] opacity-0 transform -translate-x-1/2 left-1/2 translate-y-3 transition-all duration-300 z-40 tooltip bg-[#D4AF37] text-black text-[10px] md:text-sm px-3 md:px-4 py-1.5 rounded-full shadow-lg pointer-events-none font-bold"
-                                    style="width: max-content; white-space: nowrap; text-align: center;">₹1,330 (1980)
+
+                            <!-- 1980 -->
+                            <div class="hover-group flex flex-col items-center flex-1 justify-end relative cursor-pointer group h-[calc(100%+35px)]">
+                                <div class="w-full max-w-[20px] md:max-w-[45px] rounded-t-md md:rounded-t-[10px] bar-unified opacity-[0.6]" style="height: 14%; animation: barRiseUp 1s ease-out 0.6s forwards;">
+                                    <div class="hover-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 whitespace-nowrap">
+                                       <div class="bg-[#111] border border-[#D4AF37]/80 px-2 md:px-3 py-1 md:py-1.5 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.8),_0_0_12px_rgba(212,175,55,0.3)]">
+                                            <span class="text-[#D4AF37] font-bold text-[10px] md:text-sm tracking-widest">₹1.3K</span>
+                                       </div>
+                                       <div class="w-0 h-0 border-l-[4px] md:border-l-[5px] border-l-transparent border-r-[4px] md:border-r-[5px] border-r-transparent border-t-[4px] md:border-t-[5px] border-t-[#D4AF37]/80 absolute -bottom-[4px] text-center md:-bottom-[5px] left-1/2 -translate-x-1/2"></div>
+                                    </div>
                                 </div>
+                                <span class="text-white/60 text-[8px] md:text-xs font-semibold mt-auto absolute -bottom-[22px] md:-bottom-8 tracking-widest transition-colors group-hover:text-white transform -rotate-45 md:rotate-0 origin-top-left md:origin-center">1980</span>
                             </div>
-                            <span
-                                class="absolute -bottom-8 text-[10px] text-primary font-bold tracking-tighter drop-shadow-[0_0_8px_rgba(242,202,80,0.8)] year-label transition-opacity duration-300">1980</span>
-                        </div>
-                        <!-- 1990 -->
-                        <div class="flex-1 min-w-[30px] md:min-w-[40px] snap-center flex flex-col items-center relative h-full justify-end cursor-pointer bar-item"
-                            onclick="activateBar(this)" onmouseenter="activateBar(this)"
-                            onmouseleave="deactivateBar(this)">
-                            <div class="w-full bullion-gradient rounded-t-sm bar-transition bar-visual relative flex justify-center origin-bottom"
-                                style="height: 0%;" data-height="8.0%">
-                                <div class="absolute bottom-full mb-[10px] opacity-0 transform -translate-x-1/2 left-1/2 translate-y-3 transition-all duration-300 z-40 tooltip bg-[#D4AF37] text-black text-[10px] md:text-sm px-3 md:px-4 py-1.5 rounded-full shadow-lg pointer-events-none font-bold"
-                                    style="width: max-content; white-space: nowrap; text-align: center;">₹3,200 (1990)
+
+                            <!-- 1990 -->
+                            <div class="hover-group flex flex-col items-center flex-1 justify-end relative cursor-pointer group h-[calc(100%+35px)]">
+                                <div class="w-full max-w-[20px] md:max-w-[45px] rounded-t-md md:rounded-t-[10px] bar-unified opacity-[0.7]" style="height: 20%; animation: barRiseUp 1s ease-out 0.7s forwards;">
+                                    <div class="hover-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 whitespace-nowrap">
+                                       <div class="bg-[#111] border border-[#D4AF37]/80 px-2 md:px-3 py-1 md:py-1.5 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.8),_0_0_12px_rgba(212,175,55,0.3)]">
+                                            <span class="text-[#D4AF37] font-bold text-[10px] md:text-sm tracking-widest">₹3.2K</span>
+                                       </div>
+                                       <div class="w-0 h-0 border-l-[4px] md:border-l-[5px] border-l-transparent border-r-[4px] md:border-r-[5px] border-r-transparent border-t-[4px] md:border-t-[5px] border-t-[#D4AF37]/80 absolute -bottom-[4px] text-center md:-bottom-[5px] left-1/2 -translate-x-1/2"></div>
+                                    </div>
                                 </div>
+                                <span class="text-white/70 text-[8px] md:text-xs font-semibold mt-auto absolute -bottom-[22px] md:-bottom-8 tracking-widest transition-colors group-hover:text-white transform -rotate-45 md:rotate-0 origin-top-left md:origin-center">1990</span>
                             </div>
-                            <span
-                                class="absolute -bottom-8 text-[10px] text-primary font-bold tracking-tighter drop-shadow-[0_0_8px_rgba(242,202,80,0.8)] year-label transition-opacity duration-300">1990</span>
-                        </div>
-                        <!-- 2000 -->
-                        <div class="flex-1 min-w-[30px] md:min-w-[40px] snap-center flex flex-col items-center relative h-full justify-end cursor-pointer bar-item"
-                            onclick="activateBar(this)" onmouseenter="activateBar(this)"
-                            onmouseleave="deactivateBar(this)">
-                            <div class="w-full bullion-gradient rounded-t-sm bar-transition bar-visual relative flex justify-center origin-bottom"
-                                style="height: 0%;" data-height="12.0%">
-                                <div class="absolute bottom-full mb-[10px] opacity-0 transform -translate-x-1/2 left-1/2 translate-y-3 transition-all duration-300 z-40 tooltip bg-[#D4AF37] text-black text-[10px] md:text-sm px-3 md:px-4 py-1.5 rounded-full shadow-lg pointer-events-none font-bold"
-                                    style="width: max-content; white-space: nowrap; text-align: center;">₹4,400 (2000)
+
+                            <!-- 2000 -->
+                            <div class="hover-group flex flex-col items-center flex-1 justify-end relative cursor-pointer group h-[calc(100%+35px)]">
+                                <div class="w-full max-w-[20px] md:max-w-[45px] rounded-t-md md:rounded-t-[10px] bar-unified opacity-[0.8]" style="height: 28%; animation: barRiseUp 1s ease-out 0.8s forwards;">
+                                    <div class="hover-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 whitespace-nowrap">
+                                       <div class="bg-[#111] border border-[#D4AF37] px-2 md:px-3 py-1 md:py-1.5 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.8),_0_0_15px_rgba(212,175,55,0.4)]">
+                                            <span class="text-[#D4AF37] font-bold text-[10px] md:text-sm tracking-widest">₹4.4K</span>
+                                       </div>
+                                       <div class="w-0 h-0 border-l-[4px] md:border-l-[5px] border-l-transparent border-r-[4px] md:border-r-[5px] border-r-transparent border-t-[4px] md:border-t-[5px] border-t-[#D4AF37] absolute -bottom-[4px] text-center md:-bottom-[5px] left-1/2 -translate-x-1/2"></div>
+                                    </div>
                                 </div>
+                                <span class="text-white/80 text-[8px] md:text-xs font-semibold mt-auto absolute -bottom-[22px] md:-bottom-8 tracking-widest transition-colors group-hover:text-white transform -rotate-45 md:rotate-0 origin-top-left md:origin-center">2000</span>
                             </div>
-                            <span
-                                class="absolute -bottom-8 text-[10px] text-primary font-bold tracking-tighter drop-shadow-[0_0_8px_rgba(242,202,80,0.8)] year-label transition-opacity duration-300">2000</span>
-                        </div>
-                        <!-- 2010 -->
-                        <div class="flex-1 min-w-[30px] md:min-w-[40px] snap-center flex flex-col items-center relative h-full justify-end cursor-pointer bar-item"
-                            onclick="activateBar(this)" onmouseenter="activateBar(this)"
-                            onmouseleave="deactivateBar(this)">
-                            <div class="w-full bullion-gradient rounded-t-sm bar-transition bar-visual relative flex justify-center origin-bottom"
-                                style="height: 0%;" data-height="28.0%">
-                                <div class="absolute bottom-full mb-[10px] opacity-0 transform -translate-x-1/2 left-1/2 translate-y-3 transition-all duration-300 z-40 tooltip bg-[#D4AF37] text-black text-[10px] md:text-sm px-3 md:px-4 py-1.5 rounded-full shadow-lg pointer-events-none font-bold"
-                                    style="width: max-content; white-space: nowrap; text-align: center;">₹18,500 (2010)
+
+                            <!-- 2010 -->
+                            <div class="hover-group flex flex-col items-center flex-1 justify-end relative cursor-pointer group h-[calc(100%+35px)]">
+                                <div class="w-full max-w-[20px] md:max-w-[45px] rounded-t-md md:rounded-t-[10px] bar-unified opacity-[0.9]" style="height: 40%; animation: barRiseUp 1.2s ease-out 0.9s forwards;">
+                                    <div class="hover-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 whitespace-nowrap">
+                                       <div class="bg-[#111] border border-[#D4AF37] px-2 md:px-3 py-1 md:py-1.5 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.8),_0_0_15px_rgba(212,175,55,0.4)]">
+                                            <span class="text-[#D4AF37] font-bold text-[10px] md:text-sm tracking-widest">₹18.5K</span>
+                                       </div>
+                                       <div class="w-0 h-0 border-l-[4px] md:border-l-[5px] border-l-transparent border-r-[4px] md:border-r-[5px] border-r-transparent border-t-[4px] md:border-t-[5px] border-t-[#D4AF37] absolute -bottom-[4px] text-center md:-bottom-[5px] left-1/2 -translate-x-1/2"></div>
+                                    </div>
                                 </div>
+                                <span class="text-white/90 text-[8px] md:text-xs font-semibold mt-auto absolute -bottom-[22px] md:-bottom-8 tracking-widest transition-colors group-hover:text-white transform -rotate-45 md:rotate-0 origin-top-left md:origin-center">2010</span>
                             </div>
-                            <span
-                                class="absolute -bottom-8 text-[10px] text-primary font-bold tracking-tighter drop-shadow-[0_0_8px_rgba(242,202,80,0.8)] year-label transition-opacity duration-300">2010</span>
-                        </div>
-                        <!-- 2020 -->
-                        <div class="flex-1 min-w-[30px] md:min-w-[40px] snap-center flex flex-col items-center relative h-full justify-end cursor-pointer bar-item"
-                            onclick="activateBar(this)" onmouseenter="activateBar(this)"
-                            onmouseleave="deactivateBar(this)">
-                            <div class="w-full bullion-gradient rounded-t-sm bar-transition bar-visual relative flex justify-center origin-bottom"
-                                style="height: 0%;" data-height="45.0%">
-                                <div class="absolute bottom-full mb-[10px] opacity-0 transform -translate-x-1/2 left-1/2 translate-y-3 transition-all duration-300 z-40 tooltip bg-[#D4AF37] text-black text-[10px] md:text-sm px-3 md:px-4 py-1.5 rounded-full shadow-lg pointer-events-none font-bold"
-                                    style="width: max-content; white-space: nowrap; text-align: center;">₹47,000 (2020)
+
+                            <!-- 2020 -->
+                            <div class="hover-group flex flex-col items-center flex-1 justify-end relative cursor-pointer group h-[calc(100%+35px)]">
+                                <div class="w-full max-w-[20px] md:max-w-[45px] rounded-t-md md:rounded-t-[10px] bar-unified opacity-100" style="height: 58%; animation: barRiseUp 1.2s ease-out 1.0s forwards;">
+                                    <div class="hover-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 whitespace-nowrap">
+                                       <div class="bg-[#111] border border-[#D4AF37] px-2 md:px-3 py-1 md:py-1.5 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.8),_0_0_20px_rgba(212,175,55,0.5)]">
+                                            <span class="text-[#D4AF37] font-bold text-[10px] md:text-sm tracking-widest text-shadow-glow">₹47K</span>
+                                       </div>
+                                       <div class="w-0 h-0 border-l-[4px] md:border-l-[5px] border-l-transparent border-r-[4px] md:border-r-[5px] border-r-transparent border-t-[4px] md:border-t-[5px] border-t-[#D4AF37] absolute -bottom-[4px] text-center md:-bottom-[5px] left-1/2 -translate-x-1/2"></div>
+                                    </div>
                                 </div>
+                                <span class="text-white text-[8px] md:text-xs font-semibold mt-auto absolute -bottom-[22px] md:-bottom-8 tracking-widest transform -rotate-45 md:rotate-0 origin-top-left md:origin-center">2020</span>
                             </div>
-                            <span
-                                class="absolute -bottom-8 text-[10px] text-primary font-bold tracking-tighter drop-shadow-[0_0_8px_rgba(242,202,80,0.8)] year-label transition-opacity duration-300">2020</span>
-                        </div>
-                        <!-- 2024 -->
-                        <div class="flex-1 min-w-[30px] md:min-w-[40px] snap-center flex flex-col items-center relative h-full justify-end cursor-pointer bar-item"
-                            onclick="activateBar(this)" onmouseenter="activateBar(this)"
-                            onmouseleave="deactivateBar(this)">
-                            <div class="w-full bullion-gradient rounded-t-sm bar-transition bar-visual relative flex justify-center origin-bottom"
-                                style="height: 0%;" data-height="60.0%">
-                                <div class="absolute bottom-full mb-[10px] opacity-0 transform -translate-x-1/2 left-1/2 translate-y-3 transition-all duration-300 z-40 tooltip bg-[#D4AF37] text-black text-[10px] md:text-sm px-3 md:px-4 py-1.5 rounded-full shadow-lg pointer-events-none font-bold"
-                                    style="width: max-content; white-space: nowrap; text-align: center;">₹74,000+ (2024)
+
+                            <!-- 2024 -->
+                            <div class="hover-group flex flex-col items-center flex-1 justify-end relative cursor-pointer group h-[calc(100%+35px)]">
+                                <div class="w-full max-w-[20px] md:max-w-[50px] rounded-t-md md:rounded-t-[10px] bar-unified opacity-100 shadow-[0_0_10px_rgba(212,175,55,0.2)]" style="height: 70%; animation: barRiseUp 1.2s ease-out 1.1s forwards;">
+                                    <div class="hover-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 whitespace-nowrap">
+                                       <div class="bg-[#111] border border-[#D4AF37] px-2 md:px-3 py-1 md:py-1.5 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.8),_0_0_20px_rgba(212,175,55,0.5)]">
+                                            <span class="text-[#D4AF37] font-black text-[11px] md:text-base tracking-widest drop-shadow-md">₹74K+</span>
+                                       </div>
+                                       <div class="w-0 h-0 border-l-[4px] md:border-l-[5px] border-l-transparent border-r-[4px] md:border-r-[5px] border-r-transparent border-t-[4px] md:border-t-[5px] border-t-[#D4AF37] absolute -bottom-[4px] text-center md:-bottom-[5px] left-1/2 -translate-x-1/2"></div>
+                                    </div>
                                 </div>
+                                <span class="text-white text-[8px] md:text-xs font-semibold mt-auto absolute -bottom-[22px] md:-bottom-8 tracking-widest transform -rotate-45 md:rotate-0 origin-top-left md:origin-center">2024</span>
                             </div>
-                            <span
-                                class="absolute -bottom-8 text-[10px] text-primary font-bold tracking-tighter drop-shadow-[0_0_8px_rgba(242,202,80,0.8)] year-label transition-opacity duration-300">2024</span>
-                        </div>
-                        <!-- 2025 -->
-                        <div class="flex-1 min-w-[30px] md:min-w-[40px] snap-center flex flex-col items-center relative h-full justify-end cursor-pointer bar-item"
-                            onclick="activateBar(this)" onmouseenter="activateBar(this)"
-                            onmouseleave="deactivateBar(this)">
-                            <div class="w-full bullion-gradient rounded-t-sm bar-transition bar-visual relative flex justify-center origin-bottom"
-                                style="height: 0%;" data-height="75.0%">
-                                <div class="absolute bottom-full mb-[10px] opacity-0 transform -translate-x-1/2 left-1/2 translate-y-3 transition-all duration-300 z-40 tooltip bg-[#D4AF37] text-black text-[10px] md:text-sm px-3 md:px-4 py-1.5 rounded-full shadow-lg pointer-events-none font-bold"
-                                    style="width: max-content; white-space: nowrap; text-align: center;">₹98,000+ (2025)
+
+                            <!-- 2025 -->
+                            <div class="hover-group flex flex-col items-center flex-1 justify-end relative cursor-pointer group h-[calc(100%+35px)]">
+                                <div class="w-full max-w-[20px] md:max-w-[50px] rounded-t-md md:rounded-t-[10px] bar-unified opacity-100 shadow-[0_0_15px_rgba(212,175,55,0.3)]" style="height: 80%; animation: barRiseUp 1.2s ease-out 1.2s forwards;">
+                                    <div class="hover-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 whitespace-nowrap">
+                                       <div class="bg-[#111] border border-[#D4AF37] px-3 md:px-4 py-1 md:py-1.5 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.8),_0_0_20px_rgba(212,175,55,0.6)]">
+                                            <span class="text-white font-black text-[12px] md:text-base tracking-widest drop-shadow-lg text-shadow-[0_0_8px_rgba(212,175,55,1)]">₹98K+</span>
+                                       </div>
+                                       <div class="w-0 h-0 border-l-[4px] md:border-l-[5px] border-l-transparent border-r-[4px] md:border-r-[5px] border-r-transparent border-t-[4px] md:border-t-[5px] border-t-[#D4AF37] absolute -bottom-[4px] text-center md:-bottom-[5px] left-1/2 -translate-x-1/2"></div>
+                                    </div>
                                 </div>
+                                <span class="text-white text-[8px] md:text-xs font-bold mt-auto absolute -bottom-[22px] md:-bottom-8 tracking-widest transform -rotate-45 md:rotate-0 origin-top-left md:origin-center">2025</span>
                             </div>
-                            <span
-                                class="absolute -bottom-8 text-[10px] text-primary font-bold tracking-tighter drop-shadow-[0_0_8px_rgba(242,202,80,0.8)] year-label transition-opacity duration-300">2025</span>
-                        </div>
-                        <!-- 2026 PEAK -->
-                        <div class="flex-1 min-w-[30px] md:min-w-[40px] snap-center flex flex-col items-center relative h-full justify-end cursor-pointer bar-item"
-                            onclick="activateBar(this)" onmouseenter="activateBar(this)"
-                            onmouseleave="deactivateBar(this)">
-                            <div class="w-full bullion-gradient rounded-t-xl bar-transition active-glow border-t-2 border-white/20 bar-visual brightness-110 relative flex justify-center origin-bottom"
-                                style="height: 0%;" data-height="100%">
-                                <div class="absolute bottom-full mb-[10px] opacity-0 transform -translate-x-1/2 left-1/2 translate-y-3 transition-all duration-300 z-40 tooltip bg-[#D4AF37] text-black text-[10px] md:text-sm px-3 md:px-4 py-1.5 rounded-full shadow-lg pointer-events-none font-bold"
-                                    style="width: max-content; white-space: nowrap; text-align: center;">₹1,50,000+
-                                    (PEAK)</div>
+
+                            <!-- 2026 PEAK -->
+                            <div class="hover-group flex flex-col items-center flex-1 justify-end relative cursor-pointer group h-[calc(100%+35px)]">
+                                
+                                <!-- Background ambient radial glow ONLY on 2026 -->
+                                <div class="absolute bottom-0 w-full h-[100%] bg-[#FFD700] blur-[30px] opacity-[0.2] pointer-events-none z-0"></div>
+
+                                <!-- Set height to 88% to guarantee it doesn't scrape the very top, giving plenty of room for tooltip -->
+                                <div class="w-full max-w-[26px] md:max-w-[60px] rounded-t-xl bar-unified opacity-100 relative flex justify-center z-10 shadow-[0_0_20px_rgba(212,175,55,0.4)]" style="height: 88%; animation: barRiseUp 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.3s forwards;">
+                                   <div class="absolute inset-0 bg-white/10 rounded-t-xl mix-blend-overlay"></div> 
+                                   
+                                   <!-- Hover Tooltip Pill (Moves up on hover) -->
+                                   <div class="hover-tooltip absolute bottom-full left-1/2 -translate-x-1/2 mb-3 z-40 whitespace-nowrap">
+                                       <div class="bg-[#111] border border-[#D4AF37] px-3 md:px-4 py-1.5 md:py-2 rounded-full shadow-[0_5px_15px_rgba(0,0,0,1),_0_0_25px_rgba(212,175,55,0.5)] flex items-center justify-center">
+                                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FFF8DC] to-[#FFD700] font-black text-[12px] md:text-base tracking-widest drop-shadow-md">₹1.5L+</span>
+                                       </div>
+                                       <!-- Tiny downward triangle pointer -->
+                                       <div class="w-0 h-0 border-l-[4px] md:border-l-[6px] border-l-transparent border-r-[4px] md:border-r-[6px] border-r-transparent border-t-[4px] md:border-t-[6px] border-t-[#D4AF37] absolute -bottom-[4px] text-center md:-bottom-[6px] left-1/2 -translate-x-1/2 opacity-90"></div>
+                                   </div>
+                                </div>
+                                <span class="text-[#FFD700] text-[10px] md:text-xl font-black mt-auto absolute -bottom-[24px] md:-bottom-9 tracking-widest drop-shadow-[0_0_10px_rgba(255,215,0,0.6)] z-20 group-hover:scale-110 transition-transform transform -rotate-45 md:rotate-0 origin-top-left md:origin-center">2026</span>
                             </div>
-                            <span
-                                class="absolute -bottom-8 text-[10px] text-primary font-black tracking-tighter drop-shadow-[0_0_8px_rgba(242,202,80,0.8)] year-label transition-opacity duration-300">2026</span>
+
                         </div>
-                    </div>
-                    <!-- Disclaimer -->
-                    <div
-                        class="mt-5 text-center text-xs md:text-sm text-[#F2CA50] opacity-80 italic font-medium tracking-wide w-full px-4 mb-2">
-                        * Prices before 1970 are indicative estimates based on historical data.
                     </div>
                 </div>
-            </div>
-            </div>
         </section>
 
         <!-- Basics of Precious Metals Comparison Section -->
@@ -1166,7 +1177,7 @@
                 <div class="text-center space-y-6 mb-16">
                     <h2 class="text-4xl md:text-5xl font-black font-headline tracking-tighter text-on-surface">Metals
                         Matrix</h2>
-                    <p class="text-on-surface-variant text-lg font-light max-w-2xl mx-auto leading-relaxed">
+                    <p class="text-on-surface-variant text-lg font-light max-w-3xl mx-auto leading-relaxed text-gray-300">
                         A comparative overview of key precious metals and their investment characteristics.
                     </p>
                 </div>
@@ -1177,7 +1188,7 @@
 
                     <!-- Desktop Header Row -->
                     <div
-                        class="hidden md:grid grid-cols-[1.1fr_1fr_1.4fr_0.9fr_1.2fr_1.4fr] gap-4 bg-[#D4AF37] text-black font-bold p-4 lg:px-6 rounded-xl mb-4 shadow-[0_2px_10px_rgba(212,175,55,0.3)]">
+                        class="hidden md:grid grid-cols-[1.1fr_1fr_1.4fr_0.9fr_1.2fr_1.4fr] gap-4 bg-gradient-to-r from-[#111] to-[#1a1a1a] border border-[#D4AF37]/30 text-[#D4AF37] font-bold p-4 lg:px-6 rounded-xl mb-4 shadow-[0_2px_10px_rgba(212,175,55,0.3)]">
                         <div>Metal</div>
                         <div>Risk Level</div>
                         <div>Primary Use</div>
@@ -1371,7 +1382,7 @@
 
                     <!-- Card 1 -->
                     <div
-                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] transition-all duration-300 hover:-translate-y-2 flex flex-col gap-4">
+                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37] hover:shadow-[0_15px_40px_rgba(212,175,55,0.3)] transition-all duration-500 hover:-translate-y-3 flex flex-col gap-4">
                         <div
                             class="w-12 h-12 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center border border-[#D4AF37]/30 group-hover:scale-110 transition-transform">
                             <span class="material-symbols-outlined text-[#D4AF37]">currency_exchange</span>
@@ -1384,7 +1395,7 @@
 
                     <!-- Card 2 -->
                     <div
-                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] transition-all duration-300 hover:-translate-y-2 flex flex-col gap-4">
+                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37] hover:shadow-[0_15px_40px_rgba(212,175,55,0.3)] transition-all duration-500 hover:-translate-y-3 flex flex-col gap-4">
                         <div
                             class="w-12 h-12 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center border border-[#D4AF37]/30 group-hover:scale-110 transition-transform">
                             <span class="material-symbols-outlined text-[#D4AF37]">auto_graph</span>
@@ -1397,7 +1408,7 @@
 
                     <!-- Card 3 -->
                     <div
-                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] transition-all duration-300 hover:-translate-y-2 flex flex-col gap-4">
+                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37] hover:shadow-[0_15px_40px_rgba(212,175,55,0.3)] transition-all duration-500 hover:-translate-y-3 flex flex-col gap-4">
                         <div
                             class="w-12 h-12 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center border border-[#D4AF37]/30 group-hover:scale-110 transition-transform">
                             <span class="material-symbols-outlined text-[#D4AF37]">enhanced_encryption</span>
@@ -1410,7 +1421,7 @@
 
                     <!-- Card 4 -->
                     <div
-                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] transition-all duration-300 hover:-translate-y-2 flex flex-col gap-4">
+                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37] hover:shadow-[0_15px_40px_rgba(212,175,55,0.3)] transition-all duration-500 hover:-translate-y-3 flex flex-col gap-4">
                         <div
                             class="w-12 h-12 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center border border-[#D4AF37]/30 group-hover:scale-110 transition-transform">
                             <span class="material-symbols-outlined text-[#D4AF37]">payments</span>
@@ -1423,7 +1434,7 @@
 
                     <!-- Card 5 -->
                     <div
-                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] transition-all duration-300 hover:-translate-y-2 flex flex-col gap-4">
+                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37] hover:shadow-[0_15px_40px_rgba(212,175,55,0.3)] transition-all duration-500 hover:-translate-y-3 flex flex-col gap-4">
                         <div
                             class="w-12 h-12 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center border border-[#D4AF37]/30 group-hover:scale-110 transition-transform">
                             <span class="material-symbols-outlined text-[#D4AF37]">precision_manufacturing</span>
@@ -1436,7 +1447,7 @@
 
                     <!-- Card 6 -->
                     <div
-                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] transition-all duration-300 hover:-translate-y-2 flex flex-col gap-4">
+                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37] hover:shadow-[0_15px_40px_rgba(212,175,55,0.3)] transition-all duration-500 hover:-translate-y-3 flex flex-col gap-4">
                         <div
                             class="w-12 h-12 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center border border-[#D4AF37]/30 group-hover:scale-110 transition-transform">
                             <span class="material-symbols-outlined text-[#D4AF37]">psychology</span>
@@ -1449,7 +1460,7 @@
 
                     <!-- Card 7 -->
                     <div
-                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] transition-all duration-300 hover:-translate-y-2 flex flex-col gap-4">
+                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37] hover:shadow-[0_15px_40px_rgba(212,175,55,0.3)] transition-all duration-500 hover:-translate-y-3 flex flex-col gap-4">
                         <div
                             class="w-12 h-12 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center border border-[#D4AF37]/30 group-hover:scale-110 transition-transform">
                             <span class="material-symbols-outlined text-[#D4AF37]">eco</span>
@@ -1462,7 +1473,7 @@
 
                     <!-- Card 8 -->
                     <div
-                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] transition-all duration-300 hover:-translate-y-2 flex flex-col gap-4">
+                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37] hover:shadow-[0_15px_40px_rgba(212,175,55,0.3)] transition-all duration-500 hover:-translate-y-3 flex flex-col gap-4">
                         <div
                             class="w-12 h-12 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center border border-[#D4AF37]/30 group-hover:scale-110 transition-transform">
                             <span class="material-symbols-outlined text-[#D4AF37]">account_balance</span>
@@ -1475,7 +1486,7 @@
 
                     <!-- Card 9 -->
                     <div
-                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] transition-all duration-300 hover:-translate-y-2 flex flex-col gap-4">
+                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37] hover:shadow-[0_15px_40px_rgba(212,175,55,0.3)] transition-all duration-500 hover:-translate-y-3 flex flex-col gap-4">
                         <div
                             class="w-12 h-12 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center border border-[#D4AF37]/30 group-hover:scale-110 transition-transform">
                             <span class="material-symbols-outlined text-[#D4AF37]">cloud_done</span>
@@ -1488,7 +1499,7 @@
 
                     <!-- Card 10 -->
                     <div
-                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] transition-all duration-300 hover:-translate-y-2 flex flex-col gap-4">
+                        class="group bg-[#0E1628] p-6 lg:p-8 rounded-[16px] border border-[#D4AF37]/20 hover:border-[#D4AF37] hover:shadow-[0_15px_40px_rgba(212,175,55,0.3)] transition-all duration-500 hover:-translate-y-3 flex flex-col gap-4">
                         <div
                             class="w-12 h-12 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center border border-[#D4AF37]/30 group-hover:scale-110 transition-transform">
                             <span class="material-symbols-outlined text-[#D4AF37]">lightbulb</span>
@@ -1529,32 +1540,26 @@
     </div>
 
     <!-- Premium Fintech Footer -->
-    <!-- Premium Fintech Footer -->
-    <footer class="bg-[#0B0B0B] border-t border-[#D4AF37]/10 pt-24 pb-12 mt-auto relative overflow-hidden">
-
+        <!-- Premium Fintech Footer -->
+    <footer class="bg-[#0B0B0B] border-t border-[#D4AF37]/10 pt-16 pb-8 mt-auto relative overflow-hidden">
+        
         <!-- Subtle Glow Background for ultra-premium feel -->
-        <div
-            class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#D4AF37]/5 blur-[150px] pointer-events-none z-0">
-        </div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#D4AF37]/5 blur-[150px] pointer-events-none z-0"></div>
 
-        <div class="max-w-7xl mx-auto px-6 md:px-8 relative z-10 space-y-16">
-
+        <div class="max-w-7xl mx-auto px-6 md:px-8 relative z-10 space-y-8">
+            
             <!-- 5-Column Grid Layout -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
-
+                
                 <!-- Column 1: Logo Section & Socials (Spans wider slightly or standard 1 col) -->
-                <div class="lg:col-span-1 space-y-8 ux-reveal">
+                <div class="lg:col-span-1 space-y-6 ux-reveal">
                     <div>
                         <!-- Logo Placeholder space -->
                         <a href="index.html" class="inline-block group focus:outline-none">
-                            <h2
-                                class="text-3xl font-black text-[#D4AF37] font-headline tracking-tighter group-hover:drop-shadow-[0_0_15px_rgba(212,175,55,0.6)] transition-all duration-300">
-                                GOLDe5</h2>
-                            <p
-                                class="text-[#d0c5af] text-[9px] font-medium tracking-[0.3em] font-body uppercase leading-tight mt-1 group-hover:text-white transition-colors duration-300">
-                                Grow in Grams</p>
+                            <h2 class="text-3xl font-black text-[#D4AF37] font-headline tracking-tighter group-hover:drop-shadow-[0_0_15px_rgba(212,175,55,0.6)] transition-all duration-300">GOLDe5</h2>
+                            <p class="text-[#d0c5af] text-[9px] font-medium tracking-[0.3em] font-body uppercase leading-tight mt-1 group-hover:text-white transition-colors duration-300">Grow in Grams</p>
                         </a>
-                        <p class="text-gray-400 text-sm leading-relaxed mt-6">
+                        <p class="text-gray-400 text-sm leading-relaxed mt-4">
                             The pinnacle of private metal banking. Secure, liquid, and globally accessible.
                         </p>
                     </div>
@@ -1562,151 +1567,91 @@
                     <!-- Social Icons -->
                     <div class="flex flex-wrap gap-3">
                         <!-- Facebook -->
-                        <a href="#"
-                            class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0B0B] hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110 transition-all duration-300">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                                <path
-                                    d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5c0-2.03 1.23-3.14 3.06-3.14.87 0 1.62.06 1.84.09v2.1l-1.26.01c-.99 0-1.18.47-1.18 1.16V12h2.46l-.32 3h-2.14v6.8C18.56 20.87 22 16.84 22 12z" />
-                            </svg>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0B0B] hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110 transition-all duration-300">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5c0-2.03 1.23-3.14 3.06-3.14.87 0 1.62.06 1.84.09v2.1l-1.26.01c-.99 0-1.18.47-1.18 1.16V12h2.46l-.32 3h-2.14v6.8C18.56 20.87 22 16.84 22 12z"/></svg>
                         </a>
                         <!-- Instagram -->
-                        <a href="#"
-                            class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0B0B] hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110 transition-all duration-300">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                                <path
-                                    d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
-                            </svg>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0B0B] hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110 transition-all duration-300">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
                         </a>
                         <!-- Twitter (X) -->
-                        <a href="#"
-                            class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0B0B] hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110 transition-all duration-300">
-                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                                <path
-                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                            </svg>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0B0B] hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110 transition-all duration-300">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                         </a>
                         <!-- YouTube -->
-                        <a href="#"
-                            class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0B0B] hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110 transition-all duration-300">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                                <path
-                                    d="M21.582 6.186a2.665 2.665 0 0 0-1.876-1.884C18.04 3.864 12 3.864 12 3.864s-6.04 0-7.706.438a2.665 2.665 0 0 0-1.876 1.884C2 7.86 2 12 2 12s0 4.14.418 5.814a2.665 2.665 0 0 0 1.876 1.884c1.667.438 7.706.438 7.706.438s6.04 0 7.706-.438a2.665 2.665 0 0 0 1.876-1.884C22 16.14 22 12 22 12s0-4.14-.418-5.814zM9.99 15.422v-6.85l6.02 3.426-6.02 3.424z" />
-                            </svg>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0B0B] hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110 transition-all duration-300">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M21.582 6.186a2.665 2.665 0 0 0-1.876-1.884C18.04 3.864 12 3.864 12 3.864s-6.04 0-7.706.438a2.665 2.665 0 0 0-1.876 1.884C2 7.86 2 12 2 12s0 4.14.418 5.814a2.665 2.665 0 0 0 1.876 1.884c1.667.438 7.706.438 7.706.438s6.04 0 7.706-.438a2.665 2.665 0 0 0 1.876-1.884C22 16.14 22 12 22 12s0-4.14-.418-5.814zM9.99 15.422v-6.85l6.02 3.426-6.02 3.424z"/></svg>
                         </a>
                         <!-- LinkedIn -->
-                        <a href="#"
-                            class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0B0B] hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110 transition-all duration-300">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                                <path
-                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.924 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                            </svg>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0B0B] hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110 transition-all duration-300">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.924 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                         </a>
                         <!-- WhatsApp -->
-                        <a href="#"
-                            class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0B0B] hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110 transition-all duration-300">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                                <path
-                                    d="M12.031 0C5.405 0 .016 5.39.016 12.016c0 2.122.553 4.195 1.603 6.012L.016 24l6.115-1.603a11.93 11.93 0 0 0 5.9 1.559h.005c6.626 0 12.015-5.39 12.015-12.016S18.657 0 12.031 0zm0 21.956c-1.787 0-3.535-.48-5.068-1.39l-.363-.215-3.766.988.997-3.673-.236-.375A9.972 9.972 0 0 1 2.022 12.01c0-5.516 4.49-10.007 10.01-10.007 5.516 0 10.006 4.49 10.006 10.006s-4.49 10.007-10.007 10.007zm5.502-7.518c-.302-.151-1.786-.883-2.064-.984-.277-.101-.48-.151-.682.151-.202.302-.782.984-.959 1.185-.176.202-.353.227-.655.076-1.464-.738-2.529-1.316-3.504-2.998-.176-.302.264-.265.852-1.439.076-.151.038-.277-.019-.428-.057-.151-.682-1.639-.933-2.244-.244-.589-.492-.51-.682-.519l-.58-.009c-.202 0-.53.076-.807.378-.277.302-1.06 1.034-1.06 2.518s1.085 2.915 1.236 3.116c.151.202 2.124 3.242 5.143 4.544 2.127.918 2.802.756 3.307.655.679-.136 1.786-.731 2.038-1.437.252-.706.252-1.311.176-1.438-.076-.126-.277-.202-.579-.353z" />
-                            </svg>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0B0B] hover:shadow-[0_0_20px_rgba(212,175,55,0.5)] hover:scale-110 transition-all duration-300">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 0C5.405 0 .016 5.39.016 12.016c0 2.122.553 4.195 1.603 6.012L.016 24l6.115-1.603a11.93 11.93 0 0 0 5.9 1.559h.005c6.626 0 12.015-5.39 12.015-12.016S18.657 0 12.031 0zm0 21.956c-1.787 0-3.535-.48-5.068-1.39l-.363-.215-3.766.988.997-3.673-.236-.375A9.972 9.972 0 0 1 2.022 12.01c0-5.516 4.49-10.007 10.01-10.007 5.516 0 10.006 4.49 10.006 10.006s-4.49 10.007-10.007 10.007zm5.502-7.518c-.302-.151-1.786-.883-2.064-.984-.277-.101-.48-.151-.682.151-.202.302-.782.984-.959 1.185-.176.202-.353.227-.655.076-1.464-.738-2.529-1.316-3.504-2.998-.176-.302.264-.265.852-1.439.076-.151.038-.277-.019-.428-.057-.151-.682-1.639-.933-2.244-.244-.589-.492-.51-.682-.519l-.58-.009c-.202 0-.53.076-.807.378-.277.302-1.06 1.034-1.06 2.518s1.085 2.915 1.236 3.116c.151.202 2.124 3.242 5.143 4.544 2.127.918 2.802.756 3.307.655.679-.136 1.786-.731 2.038-1.437.252-.706.252-1.311.176-1.438-.076-.126-.277-.202-.579-.353z"/></svg>
                         </a>
                     </div>
                 </div>
 
                 <!-- Column 2: COMPANY -->
-                <div class="lg:col-span-1 space-y-6 ux-reveal" style="animation-delay: 0.1s;">
-                    <h5
-                        class="text-[#D4AF37] font-bold font-headline uppercase text-[11px] tracking-[0.2em] relative inline-block">
-                        Company<div class="absolute -bottom-2 left-0 w-8 h-px bg-[#D4AF37]"></div>
-                    </h5>
-                    <ul class="space-y-4 text-sm text-gray-300 font-medium">
-                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300"
-                                href="about.html">About Us</a></li>
-                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300"
-                                href="#">FAQ</a></li>
-                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300"
-                                href="#">Contact Us</a></li>
-                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300"
-                                href="#">Careers</a></li>
+                <div class="lg:col-span-1 space-y-4 ux-reveal" style="animation-delay: 0.1s;">
+                    <h5 class="text-[#D4AF37] font-bold font-headline uppercase text-[11px] tracking-[0.2em] relative inline-block mb-2">Company<div class="absolute -bottom-2 left-0 w-8 h-px bg-[#D4AF37]"></div></h5>
+                    <ul class="space-y-3 text-sm text-gray-300 font-medium">
+                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300" href="about.html">About Us</a></li>
+                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300" href="#">FAQ</a></li>
+                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300" href="#">Contact Us</a></li>
                     </ul>
                 </div>
 
                 <!-- Column 3: EXPLORE -->
-                <div class="lg:col-span-1 space-y-6 ux-reveal" style="animation-delay: 0.2s;">
-                    <h5
-                        class="text-[#D4AF37] font-bold font-headline uppercase text-[11px] tracking-[0.2em] relative inline-block">
-                        Explore<div class="absolute -bottom-2 left-0 w-8 h-px bg-[#D4AF37]"></div>
-                    </h5>
-                    <ul class="space-y-4 text-sm text-gray-300 font-medium">
-                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300"
-                                href="gold-sip.html">SIP</a></li>
-                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300"
-                                href="coins-bars.html">Shop</a></li>
-                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300"
-                                href="#">Marketplace</a></li>
+                <div class="lg:col-span-1 space-y-4 ux-reveal" style="animation-delay: 0.2s;">
+                    <h5 class="text-[#D4AF37] font-bold font-headline uppercase text-[11px] tracking-[0.2em] relative inline-block mb-2">Explore<div class="absolute -bottom-2 left-0 w-8 h-px bg-[#D4AF37]"></div></h5>
+                    <ul class="space-y-3 text-sm text-gray-300 font-medium">
+                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300" href="gold-sip.html">SIP</a></li>
+                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300" href="coins-bars.html">Shop</a></li>
+                        <!-- Replaced Marketplace with Careers -->
+                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300" href="#">Careers</a></li>
                     </ul>
                 </div>
 
                 <!-- Column 4: PARTNERS -->
-                <div class="lg:col-span-1 space-y-6 ux-reveal" style="animation-delay: 0.3s;">
-                    <h5
-                        class="text-[#D4AF37] font-bold font-headline uppercase text-[11px] tracking-[0.2em] relative inline-block">
-                        Partners<div class="absolute -bottom-2 left-0 w-8 h-px bg-[#D4AF37]"></div>
-                    </h5>
-                    <ul class="space-y-4 text-sm text-gray-300 font-medium">
-                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300"
-                                href="investor.html">Investors</a></li>
-                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300"
-                                href="partner.html">Retail Partners</a></li>
-                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300"
-                                href="partner.html">Affiliate Partners</a></li>
+                <div class="lg:col-span-1 space-y-4 ux-reveal" style="animation-delay: 0.3s;">
+                    <h5 class="text-[#D4AF37] font-bold font-headline uppercase text-[11px] tracking-[0.2em] relative inline-block mb-2">Partners<div class="absolute -bottom-2 left-0 w-8 h-px bg-[#D4AF37]"></div></h5>
+                    <ul class="space-y-3 text-sm text-gray-300 font-medium">
+                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300" href="investor.html">Investors</a></li>
+                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300" href="partner.html">Retail Partners</a></li>
+                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300" href="partner.html">Affiliate Partners</a></li>
                     </ul>
                 </div>
 
                 <!-- Column 5: LEGAL -->
-                <div class="lg:col-span-1 space-y-6 ux-reveal" style="animation-delay: 0.4s;">
-                    <h5
-                        class="text-[#D4AF37] font-bold font-headline uppercase text-[11px] tracking-[0.2em] relative inline-block">
-                        Legal<div class="absolute -bottom-2 left-0 w-8 h-px bg-[#D4AF37]"></div>
-                    </h5>
-                    <ul class="space-y-4 text-sm text-gray-300 font-medium">
-                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300"
-                                href="terms.html">Terms & Conditions</a></li>
-                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300"
-                                href="terms.html">Privacy Policy</a></li>
-                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300"
-                                href="terms.html">Cyber Advisory</a></li>
-                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300"
-                                href="terms.html">Disclaimer</a></li>
+                <div class="lg:col-span-1 space-y-4 ux-reveal" style="animation-delay: 0.4s;">
+                    <h5 class="text-[#D4AF37] font-bold font-headline uppercase text-[11px] tracking-[0.2em] relative inline-block mb-2">Legal<div class="absolute -bottom-2 left-0 w-8 h-px bg-[#D4AF37]"></div></h5>
+                    <ul class="space-y-3 text-sm text-gray-300 font-medium">
+                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300" href="terms.html">Terms & Conditions</a></li>
+                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300" href="terms.html">Privacy Policy</a></li>
+                        <li><a class="hover:text-[#D4AF37] hover:translate-x-1 inline-block transition-all duration-300" href="terms.html">Cyber Advisory</a></li>
+                        <!-- Disclaimer removed per user request -->
                     </ul>
                 </div>
 
             </div>
 
             <!-- Bottom Section (Copyright + Status) -->
-            <div
-                class="pt-8 mt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 ux-reveal">
+            <div class="pt-6 mt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 ux-reveal">
                 <p class="text-gray-400 text-xs font-semibold tracking-wider uppercase">
                     © 2026 GOLDe5. All rights reserved.
                 </p>
-                <div
-                    class="flex items-center gap-3 px-4 py-2 bg-white/5 border border-white/5 rounded-full cursor-default hover:bg-white/10 transition-colors">
+                <div class="flex items-center gap-3 px-4 py-2 bg-white/5 border border-white/5 rounded-full cursor-default hover:bg-white/10 transition-colors">
                     <span class="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e] animate-pulse"></span>
-                    <span class="text-[10px] font-black text-gray-300 tracking-widest uppercase">Network Status:
-                        Operational</span>
+                    <span class="text-[10px] font-black text-gray-300 tracking-widest uppercase">Network Status: Operational</span>
                 </div>
             </div>
 
-            <!-- Disclaimer -->
-            <div class="pt-4 text-center pb-8 ux-reveal">
-                <p
-                    class="text-gray-500 text-[10px] sm:text-xs font-medium max-w-4xl mx-auto leading-relaxed border-t border-white/5 pt-6">
-                    Investments are subject to market risks. Returns are not guaranteed and may vary. Please read all
-                    related documents carefully before investing.
-                </p>
-            </div>
-
+            <!-- Total Disclaimer block removed -->
         </div>
     </footer>
+    <!-- End Premium Fintech Footer -->
     <script>
         function activateBar(element) {
             document.querySelectorAll('.bar-item').forEach(el => {
