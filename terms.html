@@ -64,6 +64,7 @@
         .ux-reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
         .ux-reveal.visible { opacity: 1; transform: translateY(0); }
     </style>
+    <link rel="stylesheet" href="assets/css/weighted-interaction.css" />
 </head>
 
 <body class="bg-[#0B0B0B] text-white font-body selection:bg-gold/30 selection:text-gold overflow-x-hidden flex flex-col min-h-[100vh]">
@@ -462,5 +463,6 @@
 
         document.querySelectorAll('.ux-reveal').forEach(el => observer.observe(el));
     </script>
+    <script src="assets/js/weighted-interaction.js"></script>
 </body>
 </html>

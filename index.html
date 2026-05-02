@@ -11,6 +11,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>GOLDe5 | Premium Wealth Management</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="assets/css/weighted-interaction.css" />
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;800&amp;family=Inter:wght@300;400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
         rel="stylesheet" />
@@ -302,10 +303,72 @@
             }
         }
     </style>
+    <!-- PREMIUM FINTECH STYLES -->
+    <style>
+        #mouse-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            background: radial-gradient(circle 400px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(212, 175, 55, 0.12), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        body:hover #mouse-glow {
+            opacity: 1;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #050505, #111, #1a1a1a, #0B0B0B);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .floating-hero {
+            animation: floatAnim 6s ease-in-out infinite;
+        }
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .chart-bg-grid {
+            background-image: 
+                linear-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center bottom;
+        }
+        .btn-glow {
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+            transform: translateY(-2px) scale(1.02);
+        }
+        .glass-card-premium {
+            background: rgba(17, 17, 17, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .glass-card-premium:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+    </style>
 </head>
 
 <body
     class="flex flex-col min-h-[100vh] bg-surface text-on-surface font-body selection:bg-primary/30 overflow-x-hidden">
+    <!-- Mouse Glow Element -->
+    <div id="mouse-glow"></div>
     <!-- GLOBAL HEADER INJECTED -->
     <div id="header-placeholder"></div>
     <script>
@@ -346,7 +409,7 @@
             class="hero-section relative min-h-[90vh] md:min-h-[850px] flex flex-col items-center justify-center overflow-hidden">
 
             <!-- Cinematic Video Background (Scaled slightly to crop watermark out of bounds) -->
-            <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover pointer-events-none scale-[1.05] translate-x-[5%]" style="z-index: 0;">
+            <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover pointer-events-none scale-[1.05] translate-x-[5%] floating-hero" style="z-index: 0;">
                 <source src="assets/videos/hero-lion.mp4" type="video/mp4">
             </video>
 
@@ -428,7 +491,7 @@
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6 opacity-0 w-full sm:w-auto"
                         style="animation: riseUpHero 0.8s ease-out 0.5s forwards;">
                         <a href="coins-bars.html"
-                            class="group relative inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#D4AF37] to-[#B38728] text-[#0B0B0B] px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl font-headline font-bold text-base sm:text-lg shadow-[0_0_15px_rgba(212,175,55,0.4)] hover:shadow-[0_0_25px_rgba(212,175,55,0.7)] hover:-translate-y-1 transition-all duration-300 overflow-hidden w-full sm:w-auto justify-center">
+                            class="group btn-glow relative inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#D4AF37] to-[#B38728] text-[#0B0B0B] px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl font-headline font-bold text-base sm:text-lg shadow-[0_0_15px_rgba(212,175,55,0.4)] transition-all duration-300 overflow-hidden w-full sm:w-auto justify-center">
                             <div
                                 class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out">
                             </div>
@@ -438,7 +501,7 @@
                         </a>
 
                         <a href="gold-sip.html"
-                            class="group inline-flex items-center justify-center gap-2 bg-transparent border-2 border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0B0B] backdrop-blur-md px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl font-headline font-semibold text-base sm:text-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] w-full sm:w-auto justify-center">
+                            class="group btn-glow inline-flex items-center justify-center gap-2 bg-transparent border-2 border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0B0B] backdrop-blur-md px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl font-headline font-semibold text-base sm:text-lg transition-all duration-300 w-full sm:w-auto justify-center">
                             <span
                                 class="material-symbols-outlined text-[#D4AF37] group-hover:rotate-12 transition-transform text-[22px] group-hover:text-[#0B0B0B]">payments</span>
                             Start SIP
@@ -477,7 +540,7 @@
                         </div>
 
                         <!-- Right Side: Content -->
-                        <div class="space-y-5 flex flex-col justify-center p-4 md:p-8 bg-[#111]/30 rounded-2xl border border-white/5 backdrop-blur-md shadow-lg">
+                        <div class="space-y-5 flex flex-col justify-center p-4 md:p-8 glass-card-premium rounded-2xl">
                             <h3 class="text-3xl md:text-4xl font-headline font-bold text-white tracking-tight">Gold SIP</h3>
                             <p class="text-on-surface-variant text-lg font-light leading-relaxed">Invest in gold
                                 systematically with flexible daily, weekly, or monthly plans.</p>
@@ -492,7 +555,7 @@
 
                     <!-- Coins & Bars (Text Left, Image Right) -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center group">
-                        <div class="space-y-5 md:pr-8 order-2 md:order-1 p-4 md:p-8 bg-[#111]/30 rounded-2xl border border-white/5 backdrop-blur-md shadow-lg">
+                        <div class="space-y-5 md:pr-8 order-2 md:order-1 p-4 md:p-8 glass-card-premium rounded-2xl">
                             <h3 class="text-3xl md:text-4xl font-headline font-bold text-white tracking-tight">Coins &amp; Bars</h3>
                             <p class="text-on-surface-variant text-lg font-light leading-relaxed">Hallmarked 24K
                                 physical assets. Securely minted GOLDe5 authentic gold bars, fully insured delivery
@@ -533,7 +596,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="space-y-5 md:pl-8 p-4 md:p-8 bg-[#111]/30 rounded-2xl border border-white/5 backdrop-blur-md shadow-lg">
+                        <div class="space-y-5 md:pl-8 p-4 md:p-8 glass-card-premium rounded-2xl">
                             <h3 class="text-3xl md:text-4xl font-headline font-bold text-white tracking-tight">Gift Voucher</h3>
                             <p class="text-on-surface-variant text-lg font-light leading-relaxed">The ultimate gift of
                                 appreciating value. Send instant digital gold vouchers to your loved ones for weddings,
@@ -546,7 +609,7 @@
 
                     <!-- Gold Schemes (Text Left, Image Right) -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center group">
-                        <div class="space-y-5 md:pr-8 order-2 md:order-1 p-4 md:p-8 bg-[#111]/30 rounded-2xl border border-white/5 backdrop-blur-md shadow-lg">
+                        <div class="space-y-5 md:pr-8 order-2 md:order-1 p-4 md:p-8 glass-card-premium rounded-2xl">
                             <h3 class="text-3xl md:text-4xl font-headline font-bold text-white tracking-tight">Gold Schemes</h3>
                             <p class="text-on-surface-variant text-lg font-light leading-relaxed">Exclusive bespoke
                                 jewelry accumulation schemes. Enjoy bonus payouts, fixed return benefits, and maximize
@@ -600,8 +663,8 @@
                     </div>
                 </div>
                 
-                                                                                <!-- Premium Bar Chart Redesign -->
-                <div class="mt-12 w-full max-w-[1200px] mx-auto bg-gradient-to-br from-[#0B0B0B] to-[#0F172A] border border-[#D4AF37]/20 rounded-3xl p-6 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative z-0">
+                                                                                                                                <!-- Premium Bar Chart Redesign -->
+                <div id="premium-gold-chart" class="mt-12 w-full max-w-[1200px] mx-auto bg-gradient-to-br from-[#0B0B0B] to-[#0F172A] border border-[#D4AF37]/20 rounded-3xl p-6 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative z-0 overflow-hidden transform-gpu transition-transform duration-500 ease-out" style="perspective: 1200px;">
                     
                     <!-- Title Section -->
                     <div class="mb-6 md:mb-10 text-left relative z-20">
@@ -619,9 +682,14 @@
                     <!-- Inner Chart Container -->
                     <div class="relative z-10 w-full pt-16 md:pt-[60px] pb-4 md:pb-0 pr-4 md:pr-[40px]">
                         <style>
+                            /* Clean, premium black + gold theme */
                             .bar-unified {
                                 background: linear-gradient(to top, #D4AF37, #FFD700, #FFF2B0);
                                 transition: all 0.3s ease-out;
+                                /* Smooth rounded bars */
+                                border-radius: 8px 8px 0 0 !important;
+                                /* Subtler default shadow for a minimal look */
+                                box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
                             }
                             
                             .hover-group:hover .bar-unified {
@@ -630,16 +698,61 @@
                                 transform-origin: bottom;
                             }
 
+                            /* 
+                               Label positioning logic:
+                               1. display: flex ensures it's permanently visible (no hover needed).
+                               2. bottom: 100% aligns the bottom of the label exactly with the top of the bar.
+                               3. left: 50% & translateX(-50%) keeps it perfectly centered horizontally.
+                               4. padding-bottom: 10px gives the 8-12px proper spacing above the bar.
+                            */
                             .hover-tooltip {
-                                opacity: 0;
-                                transform: translate(-50%, 10px);
-                                transition: all 0.3s ease-out;
+                                display: flex !important;
+                                flex-direction: column;
+                                align-items: center;
+                                justify-content: flex-end;
+                                position: absolute;
+                                bottom: 100% !important;
+                                left: 50% !important;
+                                transform: translateX(-50%) !important;
+                                padding-bottom: 10px !important;
+                                margin-bottom: 0 !important;
+                                opacity: 1 !important; /* Always visible */
                                 pointer-events: none;
                             }
                             
-                            .hover-group:hover .hover-tooltip {
-                                opacity: 1;
-                                transform: translate(-50%, -10px);
+                            /* Clean premium label style - overriding the bubbly tooltip look */
+                            .hover-tooltip > div:first-child {
+                                background: transparent !important;
+                                border: none !important;
+                                padding: 0 !important;
+                                box-shadow: none !important;
+                            }
+
+                            /* Remove clutter (remove the unnecessary tooltip triangle) */
+                            .hover-tooltip > div:last-child {
+                                display: none !important;
+                            }
+
+                            /* Use gold color (#D4AF37) for all standard labels */
+                            .hover-tooltip span {
+                                color: #D4AF37 !important;
+                                font-weight: 700 !important;
+                                text-shadow: 0 1px 3px rgba(0,0,0,0.8) !important;
+                            }
+
+                            /* Add soft glow and subtle highlight to the latest bar (2026) */
+                            /* The 2026 bar is the last child in the flex container */
+                            .hover-group:last-child .bar-unified {
+                                box-shadow: 0 0 25px rgba(255, 215, 0, 0.6), 0 0 50px rgba(212, 175, 55, 0.3) !important;
+                                background: linear-gradient(180deg, #FFF099 0%, #FFD700 30%, #D4AF37 100%) !important;
+                                border-radius: 12px 12px 0 0 !important;
+                            }
+
+                            /* Highlight the text for the 2026 peak */
+                            .hover-group:last-child .hover-tooltip span {
+                                color: #FFD700 !important;
+                                text-shadow: 0 0 12px rgba(255, 215, 0, 0.8) !important;
+                                font-weight: 900 !important;
                             }
                             
                             @keyframes barRiseUp {
@@ -846,6 +959,84 @@
                         </div>
                     </div>
                 </div>
+                
+                <script>
+                    document.addEventListener("DOMContentLoaded", () => {
+                        const chartContainer = document.getElementById('premium-gold-chart');
+                        if (!chartContainer) return;
+
+                        // 5. CURSOR GLOW
+                        const glow = document.createElement('div');
+                        glow.className = 'chart-cursor-glow';
+                        chartContainer.insertBefore(glow, chartContainer.firstChild);
+
+                        chartContainer.style.transformStyle = 'preserve-3d';
+                        
+                        const bars = chartContainer.querySelectorAll('.bar-unified');
+
+                        let targetX = 0, targetY = 0;
+                        let currentX = 0, currentY = 0;
+                        let isHovering = false;
+                        let rafId = null;
+
+                        chartContainer.addEventListener('mousemove', (e) => {
+                            isHovering = true;
+                            const rect = chartContainer.getBoundingClientRect();
+                            
+                            // Raw mouse position
+                            const mouseX = e.clientX - rect.left;
+                            const mouseY = e.clientY - rect.top;
+
+                            // 1. MOUSE TRACKING (Normalized -1 to 1)
+                            targetX = (mouseX / rect.width) * 2 - 1;
+                            targetY = (mouseY / rect.height) * 2 - 1;
+
+                            // Glow follows cursor instantly
+                            glow.style.opacity = '1';
+                            glow.style.transform = `translate(calc(-50% + ${mouseX}px), calc(-50% + ${mouseY}px))`;
+                            
+                            if (!rafId) animate();
+                        });
+
+                        chartContainer.addEventListener('mouseleave', () => {
+                            isHovering = false;
+                            glow.style.opacity = '0';
+                            targetX = 0;
+                            targetY = 0;
+                            
+                            if (!rafId) animate();
+                        });
+
+                        function animate() {
+                            // 4. WEIGHTED MOTION
+                            currentX += (targetX - currentX) * 0.08;
+                            currentY += (targetY - currentY) * 0.08;
+
+                            // 2. 3D TILT EFFECT
+                            const rotateX = currentY * 5; 
+                            const rotateY = currentX * 5;
+                            chartContainer.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+                            // 3. PARALLAX MOVEMENT
+                            const moveX = currentX * 5;
+                            const moveY = currentY * 5;
+                            bars.forEach(bar => {
+                                bar.style.transform = `translate3d(${moveX}px, ${moveY}px, 10px)`;
+                            });
+
+                            // 6. RESET BEHAVIOR
+                            if (!isHovering && Math.abs(currentX) < 0.001 && Math.abs(currentY) < 0.001) {
+                                chartContainer.style.transform = '';
+                                bars.forEach(bar => bar.style.transform = '');
+                                rafId = null;
+                                return;
+                            }
+
+                            // 7. PERFORMANCE
+                            rafId = requestAnimationFrame(animate);
+                        }
+                    });
+                </script>
         </section>
 
         <!-- Basics of Precious Metals Comparison Section -->
@@ -1762,29 +1953,7 @@
                 });
             }
 
-            // 3. 3D Tilt Effect on Glass Cards
-            const cards = document.querySelectorAll('.glass-card');
-            cards.forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    // Only apply tilt on desktop devices
-                    if (window.innerWidth > 768) {
-                        const rect = card.getBoundingClientRect();
-                        const x = e.clientX - rect.left;
-                        const y = e.clientY - rect.top;
-                        const centerX = rect.width / 2;
-                        const centerY = rect.height / 2;
-                        // Sensible degrees for tilt
-                        const rotateX = ((y - centerY) / centerY) * -4;
-                        const rotateY = ((x - centerX) / centerX) * 4;
-                        card.style.transform = `perspective(1000px) scale(1.02) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
-                        card.style.transition = 'none'; // Instant follow
-                    }
-                });
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = ''; // Clear inline styles to allow CSS transition to take over
-                    card.style.transition = 'transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease';
-                });
-            });
+            // Premium Weighted Interactive Engine is now externalized
 
             // 4. Form Input Focus Glow Logic
             const inputs = document.querySelectorAll('input, textarea, select');
@@ -1813,9 +1982,19 @@
                 }
             });
 
+            // Mouse Glow Effect
+            const mouseGlow = document.getElementById('mouse-glow');
+            if (mouseGlow) {
+                document.addEventListener('mousemove', (e) => {
+                    mouseGlow.style.setProperty('--mouse-x', `${e.clientX}px`);
+                    mouseGlow.style.setProperty('--mouse-y', `${e.clientY}px`);
+                });
+            }
+
         });
     </script>
 
+<script src="assets/js/weighted-interaction.js"></script>
 </body>
 
 </html>

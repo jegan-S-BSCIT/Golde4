@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOLDe5 Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">GOLDe5 Admin</h1>
+                <button class="menu-toggle" id="menuToggle">☰</button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span class="icon">📊</span>
+                    <span class="label">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="users">
+                    <span class="icon">👥</span>
+                    <span class="label">Users</span>
+                </a>
+                <a href="#" class="nav-item" data-page="transactions">
+                    <span class="icon">💳</span>
+                    <span class="label">Transactions</span>
+                </a>
+                <a href="#" class="nav-item" data-page="products">
+                    <span class="icon">📦</span>
+                    <span class="label">Products</span>
+                </a>
+                <a href="#" class="nav-item" data-page="sip">
+                    <span class="icon">📈</span>
+                    <span class="label">SIP Plans</span>
+                </a>
+                <a href="#" class="nav-item" data-page="referrals">
+                    <span class="icon">🎁</span>
+                    <span class="label">Referrals</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <span class="icon">⚙️</span>
+                    <span class="label">Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <div class="top-header">
+                <h2 id="pageTitle">Dashboard</h2>
+                <div class="header-actions">
+                    <input type="text" id="searchInput" class="search-box" placeholder="Search...">
+                    <button class="btn-icon" id="notificationBtn">🔔</button>
+                    <button class="btn-icon" id="logoutBtn">👤</button>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+
+                <!-- DASHBOARD PAGE -->
+                <section id="dashboard-page" class="page active">
+                    <!-- KPI Cards -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon">👥</div>
+                            <div class="kpi-content">
+                                <div class="kpi-label">Total Users</div>
+                                <div class="kpi-value" id="totalUsers">0</div>
+                                <div class="kpi-change positive">+12% this month</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon">💰</div>
+                            <div class="kpi-content">
+                                <div class="kpi-label">Total Revenue</div>
+                                <div class="kpi-value" id="totalRevenue">₹0</div>
+                                <div class="kpi-change positive">+8% this month</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon">🥇</div>
+                            <div class="kpi-content">
+                                <div class="kpi-label">Gold Sold (Grams)</div>
+                                <div class="kpi-value" id="goldSold">0</div>
+                                <div class="kpi-change positive">+15% this month</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon">📊</div>
+                            <div class="kpi-content">
+                                <div class="kpi-label">Active SIPs</div>
+                                <div class="kpi-value" id="activeSips">0</div>
+                                <div class="kpi-change positive">+5% this month</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h3>Recent Transactions</h3>
+                            <a href="#" class="link-view-all" data-page="transactions">View All →</a>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTransactionsBody">
+                                <tr><td colspan="5" class="text-center">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- USERS PAGE -->
+                <section id="users-page" class="page">
+                    <div class="page-header">
+                        <h3>User Management</h3>
+                        <button class="btn-primary" id="addUserBtn">+ Add User</button>
+                    </div>
+
+                    <div class="filters">
+                        <input type="text" id="usersSearchInput" placeholder="Search by name/email..." class="filter-input">
+                        <select id="kycStatusFilter" class="filter-input">
+                            <option value="">All KYC Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="verified">Verified</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                        <select id="activeStatusFilter" class="filter-input">
+                            <option value="">All Status</option>
+                            <option value="1">Active</option>
+                            <option value="0">Inactive</option>
+                        </select>
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Balance</th>
+                                <th>KYC Status</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr><td colspan="6" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- TRANSACTIONS PAGE -->
+                <section id="transactions-page" class="page">
+                    <div class="page-header">
+                        <h3>Transactions</h3>
+                    </div>
+
+                    <div class="filters">
+                        <select id="typeFilter" class="filter-input">
+                            <option value="">All Types</option>
+                            <option value="Buy">Buy</option>
+                            <option value="SIP">SIP</option>
+                            <option value="Withdrawal">Withdrawal</option>
+                        </select>
+                        <select id="statusFilter" class="filter-input">
+                            <option value="">All Status</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Failed">Failed</option>
+                        </select>
+                        <input type="text" id="transactionsSearchInput" placeholder="Search by user/amount..." class="filter-input">
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Product</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTableBody">
+                            <tr><td colspan="7" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- PRODUCTS PAGE -->
+                <section id="products-page" class="page">
+                    <div class="page-header">
+                        <h3>Product Management</h3>
+                        <button class="btn-primary" id="addProductBtn">+ Add Product</button>
+                    </div>
+
+                    <div class="products-grid" id="productsGrid">
+                        <div class="text-center">Loading products...</div>
+                    </div>
+                </section>
+
+                <!-- SIP PAGE -->
+                <section id="sip-page" class="page">
+                    <div class="page-header">
+                        <h3>SIP Plans</h3>
+                        <button class="btn-primary" id="addSipBtn">+ Add SIP Plan</button>
+                    </div>
+
+                    <div class="sip-stats">
+                        <div class="stat-box">
+                            <div class="stat-label">Total Active Users</div>
+                            <div class="stat-value" id="sipActiveUsers">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Total Collected (₹)</div>
+                            <div class="stat-value" id="sipTotalCollected">₹0</div>
+                        </div>
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Plan Name</th>
+                                <th>Frequency</th>
+                                <th>Amount</th>
+                                <th>Active Users</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sipTableBody">
+                            <tr><td colspan="6" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- REFERRALS PAGE -->
+                <section id="referrals-page" class="page">
+                    <div class="page-header">
+                        <h3>Referral System</h3>
+                    </div>
+
+                    <div class="referral-stats">
+                        <div class="stat-box">
+                            <div class="stat-label">Total Referrals</div>
+                            <div class="stat-value" id="totalReferrals">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Total Commission (₹)</div>
+                            <div class="stat-value" id="totalCommission">₹0</div>
+                        </div>
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Referrer</th>
+                                <th>Referee</th>
+                                <th>Commission (₹)</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="referralsTableBody">
+                            <tr><td colspan="5" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- SETTINGS PAGE -->
+                <section id="settings-page" class="page">
+                    <div class="page-header">
+                        <h3>Admin Settings</h3>
+                    </div>
+
+                    <div class="settings-section">
+                        <h4>Gold Price Management</h4>
+                        <div class="form-group">
+                            <label>Current Gold Price (₹/gram)</label>
+                            <div class="price-input-group">
+                                <input type="number" id="goldPriceInput" class="form-input" placeholder="Enter price" min="0" step="100">
+                                <button class="btn-primary" id="updatePriceBtn">Update</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h4>Admin Profile</h4>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" class="form-input" value="admin@golde5.com" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Role</label>
+                            <input type="text" class="form-input" value="Administrator" readonly>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h4>Security</h4>
+                        <button class="btn-secondary">Change Password</button>
+                        <button class="btn-secondary">Enable 2FA</button>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add/Edit Product</h3>
+                <button class="modal-close" id="closeProductModal">✕</button>
+            </div>
+            <form id="productForm" class="modal-body">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="productName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Weight (grams)</label>
+                    <input type="text" id="productWeight" class="form-input" placeholder="e.g., 5g, 10g" required>
+                </div>
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" id="productPrice" class="form-input" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="productCategory" class="form-input" required>
+                        <option value="Coin">Coin</option>
+                        <option value="Bar">Bar</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancelProductBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add SIP Modal -->
+    <div class="modal" id="sipModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add SIP Plan</h3>
+                <button class="modal-close" id="closeSipModal">✕</button>
+            </div>
+            <form id="sipForm" class="modal-body">
+                <div class="form-group">
+                    <label>Plan Name</label>
+                    <input type="text" id="sipPlanName" class="form-input" placeholder="e.g., Daily Gold Plan" required>
+                </div>
+                <div class="form-group">
+                    <label>Frequency</label>
+                    <select id="sipFrequency" class="form-input" required>
+                        <option value="Daily">Daily</option>
+                        <option value="Weekly">Weekly</option>
+                        <option value="Monthly">Monthly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" id="sipAmount" class="form-input" min="100" step="0.01" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancelSipBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Plan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Action Modal -->
+    <div class="modal" id="userActionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>User Management</h3>
+                <button class="modal-close" id="closeUserActionModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="user-details" id="userDetails"></div>
+                <div class="action-buttons">
+                    <button class="btn-danger" id="toggleUserStatusBtn">Deactivate User</button>
+                    <button class="btn-secondary" id="viewUserTransactionsBtn">View Transactions</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

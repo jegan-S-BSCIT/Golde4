@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOLDe5 Admin Panel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="brand">
+                <span class="brand-mark">G</span>
+                <div>
+                    <p>GOLDe5</p>
+                    <small>Admin Panel</small>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-panel="dashboard">Dashboard</button>
+                <button class="nav-item" data-panel="users">Users</button>
+                <button class="nav-item" data-panel="transactions">Transactions</button>
+                <button class="nav-item" data-panel="products">Products</button>
+                <button class="nav-item" data-panel="sip">SIP Plans</button>
+                <button class="nav-item" data-panel="referrals">Referrals</button>
+                <button class="nav-item" data-panel="settings">Settings</button>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <div>
+                    <h1>Welcome back, Administrator</h1>
+                    <p>Track performance, manage users, and keep the gold business flowing.</p>
+                </div>
+                <div class="header-actions">
+                    <button id="refreshButton" class="btn btn-secondary">Refresh</button>
+                </div>
+            </header>
+
+            <section id="dashboard" class="panel active-panel">
+                <div class="panel-grid">
+                    <div class="stat-card">
+                        <p>Total Users</p>
+                        <h2 id="totalUsers">--</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Total Revenue</p>
+                        <h2 id="totalRevenue">₹--</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Gold Sold</p>
+                        <h2 id="goldSold">-- g</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Active SIPs</p>
+                        <h2 id="activeSips">--</h2>
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <div class="section-header">
+                        <h2>Recent Transactions</h2>
+                        <span>Latest platform activity</span>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTransactionsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="users" class="panel">
+                <div class="section-header">
+                    <div>
+                        <h2>Users Management</h2>
+                        <p>View and manage all registered investors.</p>
+                    </div>
+                    <button id="reloadUsers" class="btn btn-primary">Reload</button>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Balance</th>
+                                <th>KYC</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="transactions" class="panel">
+                <div class="section-header space-between">
+                    <div>
+                        <h2>Transactions / Orders</h2>
+                        <p>Filter and track all completed or pending activity.</p>
+                    </div>
+                    <div class="filter-row">
+                        <select id="transactionTypeFilter" class="select-field">
+                            <option value="">All Types</option>
+                            <option value="Buy">Buy</option>
+                            <option value="SIP">SIP</option>
+                        </select>
+                        <select id="transactionStatusFilter" class="select-field">
+                            <option value="">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Failed">Failed</option>
+                        </select>
+                        <button id="reloadTransactions" class="btn btn-primary">Filter</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Product</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="products" class="panel">
+                <div class="section-header space-between">
+                    <div>
+                        <h2>Products Management</h2>
+                        <p>Manage coins and bars with price updates.</p>
+                    </div>
+                    <button id="reloadProducts" class="btn btn-primary">Reload</button>
+                </div>
+                <div class="product-grid">
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Weight</th>
+                                    <th>Price</th>
+                                    <th>Type</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="panel-card">
+                        <h3>Add / Edit Product</h3>
+                        <form id="productForm">
+                            <input type="hidden" id="productId" />
+                            <label>Name</label>
+                            <input id="productName" required placeholder="Gold Coin" />
+                            <label>Weight</label>
+                            <input id="productWeight" required placeholder="10 g" />
+                            <label>Price</label>
+                            <input id="productPrice" type="number" step="0.01" required placeholder="74000" />
+                            <label>Type</label>
+                            <select id="productType" required>
+                                <option value="Coin">Coin</option>
+                                <option value="Bar">Bar</option>
+                            </select>
+                            <button type="submit" class="btn btn-primary">Save Product</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sip" class="panel">
+                <div class="section-header space-between">
+                    <div>
+                        <h2>SIP Plans</h2>
+                        <p>Monitor recurring investment plans and active counts.</p>
+                    </div>
+                    <button id="reloadSip" class="btn btn-primary">Reload</button>
+                </div>
+                <div class="section-block stats-row">
+                    <div class="stat-card small-card">
+                        <p>Plans</p>
+                        <h2 id="sipPlansCount">--</h2>
+                    </div>
+                    <div class="stat-card small-card">
+                        <p>Active Users</p>
+                        <h2 id="sipActiveUsers">--</h2>
+                    </div>
+                    <div class="stat-card small-card">
+                        <p>Total Collected</p>
+                        <h2 id="sipCollected">₹--</h2>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Plan</th>
+                                <th>Frequency</th>
+                                <th>Amount</th>
+                                <th>Active Users</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sipTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="referrals" class="panel">
+                <div class="section-header space-between">
+                    <div>
+                        <h2>Referrals</h2>
+                        <p>Revenue from referral commissions and conversions.</p>
+                    </div>
+                    <button id="reloadReferrals" class="btn btn-primary">Reload</button>
+                </div>
+                <div class="section-block stats-row">
+                    <div class="stat-card small-card">
+                        <p>Total Referrals</p>
+                        <h2 id="totalReferrals">--</h2>
+                    </div>
+                    <div class="stat-card small-card">
+                        <p>Referral Earnings</p>
+                        <h2 id="referralEarnings">₹--</h2>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Referrer</th>
+                                <th>Referee</th>
+                                <th>Commission</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="referralsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="settings" class="panel">
+                <div class="section-header">
+                    <div>
+                        <h2>Settings</h2>
+                        <p>Update platform gold price and security settings.</p>
+                    </div>
+                </div>
+                <div class="panel-grid">
+                    <div class="panel-card">
+                        <h3>Gold Price</h3>
+                        <form id="goldPriceForm">
+                            <label>Current Gold Price / 10g</label>
+                            <input id="goldPriceInput" type="number" step="0.01" required />
+                            <button type="submit" class="btn btn-primary">Update Price</button>
+                        </form>
+                    </div>
+                    <div class="panel-card">
+                        <h3>Admin Security</h3>
+                        <p>Production-ready systems require secure profile and password management.</p>
+                        <div class="info-row">
+                            <span>Two-factor auth</span>
+                            <span class="badge badge-success">Enabled</span>
+                        </div>
+                        <div class="info-row">
+                            <span>Last login</span>
+                            <span>Today</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

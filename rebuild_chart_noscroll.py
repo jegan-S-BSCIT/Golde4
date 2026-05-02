@@ -6,7 +6,7 @@ def rewrite_chart_no_scroll():
 
     # Define the perfectly clean fintech minimal UI chart with HOVER interaction, and NO SCROLL
     chart_html = """                <!-- Premium Bar Chart Redesign -->
-                <div class="mt-12 w-full max-w-[1200px] mx-auto bg-gradient-to-br from-[#0B0B0B] to-[#0F172A] border border-[#D4AF37]/20 rounded-3xl p-6 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative z-0">
+                <div id="premium-gold-chart" class="mt-12 w-full max-w-[1200px] mx-auto bg-gradient-to-br from-[#0B0B0B] to-[#0F172A] border border-[#D4AF37]/20 rounded-3xl p-6 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative z-0 overflow-hidden transform-gpu transition-transform duration-500 ease-out" style="perspective: 1200px;">
                     
                     <!-- Title Section -->
                     <div class="mb-6 md:mb-10 text-left relative z-20">
@@ -24,9 +24,14 @@ def rewrite_chart_no_scroll():
                     <!-- Inner Chart Container -->
                     <div class="relative z-10 w-full pt-16 md:pt-[60px] pb-4 md:pb-0 pr-4 md:pr-[40px]">
                         <style>
+                            /* Clean, premium black + gold theme */
                             .bar-unified {
                                 background: linear-gradient(to top, #D4AF37, #FFD700, #FFF2B0);
                                 transition: all 0.3s ease-out;
+                                /* Smooth rounded bars */
+                                border-radius: 8px 8px 0 0 !important;
+                                /* Subtler default shadow for a minimal look */
+                                box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
                             }
                             
                             .hover-group:hover .bar-unified {
@@ -35,16 +40,61 @@ def rewrite_chart_no_scroll():
                                 transform-origin: bottom;
                             }
 
+                            /* 
+                               Label positioning logic:
+                               1. display: flex ensures it's permanently visible (no hover needed).
+                               2. bottom: 100% aligns the bottom of the label exactly with the top of the bar.
+                               3. left: 50% & translateX(-50%) keeps it perfectly centered horizontally.
+                               4. padding-bottom: 10px gives the 8-12px proper spacing above the bar.
+                            */
                             .hover-tooltip {
-                                opacity: 0;
-                                transform: translate(-50%, 10px);
-                                transition: all 0.3s ease-out;
+                                display: flex !important;
+                                flex-direction: column;
+                                align-items: center;
+                                justify-content: flex-end;
+                                position: absolute;
+                                bottom: 100% !important;
+                                left: 50% !important;
+                                transform: translateX(-50%) !important;
+                                padding-bottom: 10px !important;
+                                margin-bottom: 0 !important;
+                                opacity: 1 !important; /* Always visible */
                                 pointer-events: none;
                             }
                             
-                            .hover-group:hover .hover-tooltip {
-                                opacity: 1;
-                                transform: translate(-50%, -10px);
+                            /* Clean premium label style - overriding the bubbly tooltip look */
+                            .hover-tooltip > div:first-child {
+                                background: transparent !important;
+                                border: none !important;
+                                padding: 0 !important;
+                                box-shadow: none !important;
+                            }
+
+                            /* Remove clutter (remove the unnecessary tooltip triangle) */
+                            .hover-tooltip > div:last-child {
+                                display: none !important;
+                            }
+
+                            /* Use gold color (#D4AF37) for all standard labels */
+                            .hover-tooltip span {
+                                color: #D4AF37 !important;
+                                font-weight: 700 !important;
+                                text-shadow: 0 1px 3px rgba(0,0,0,0.8) !important;
+                            }
+
+                            /* Add soft glow and subtle highlight to the latest bar (2026) */
+                            /* The 2026 bar is the last child in the flex container */
+                            .hover-group:last-child .bar-unified {
+                                box-shadow: 0 0 25px rgba(255, 215, 0, 0.6), 0 0 50px rgba(212, 175, 55, 0.3) !important;
+                                background: linear-gradient(180deg, #FFF099 0%, #FFD700 30%, #D4AF37 100%) !important;
+                                border-radius: 12px 12px 0 0 !important;
+                            }
+
+                            /* Highlight the text for the 2026 peak */
+                            .hover-group:last-child .hover-tooltip span {
+                                color: #FFD700 !important;
+                                text-shadow: 0 0 12px rgba(255, 215, 0, 0.8) !important;
+                                font-weight: 900 !important;
                             }
                             
                             @keyframes barRiseUp {
@@ -250,7 +300,85 @@ def rewrite_chart_no_scroll():
 
                         </div>
                     </div>
-                </div>"""
+                </div>
+                
+                <script>
+                    document.addEventListener("DOMContentLoaded", () => {
+                        const chartContainer = document.getElementById('premium-gold-chart');
+                        if (!chartContainer) return;
+
+                        // 5. CURSOR GLOW
+                        const glow = document.createElement('div');
+                        glow.className = 'chart-cursor-glow';
+                        chartContainer.insertBefore(glow, chartContainer.firstChild);
+
+                        chartContainer.style.transformStyle = 'preserve-3d';
+                        
+                        const bars = chartContainer.querySelectorAll('.bar-unified');
+
+                        let targetX = 0, targetY = 0;
+                        let currentX = 0, currentY = 0;
+                        let isHovering = false;
+                        let rafId = null;
+
+                        chartContainer.addEventListener('mousemove', (e) => {
+                            isHovering = true;
+                            const rect = chartContainer.getBoundingClientRect();
+                            
+                            // Raw mouse position
+                            const mouseX = e.clientX - rect.left;
+                            const mouseY = e.clientY - rect.top;
+
+                            // 1. MOUSE TRACKING (Normalized -1 to 1)
+                            targetX = (mouseX / rect.width) * 2 - 1;
+                            targetY = (mouseY / rect.height) * 2 - 1;
+
+                            // Glow follows cursor instantly
+                            glow.style.opacity = '1';
+                            glow.style.transform = `translate(calc(-50% + ${mouseX}px), calc(-50% + ${mouseY}px))`;
+                            
+                            if (!rafId) animate();
+                        });
+
+                        chartContainer.addEventListener('mouseleave', () => {
+                            isHovering = false;
+                            glow.style.opacity = '0';
+                            targetX = 0;
+                            targetY = 0;
+                            
+                            if (!rafId) animate();
+                        });
+
+                        function animate() {
+                            // 4. WEIGHTED MOTION
+                            currentX += (targetX - currentX) * 0.08;
+                            currentY += (targetY - currentY) * 0.08;
+
+                            // 2. 3D TILT EFFECT
+                            const rotateX = currentY * 5; 
+                            const rotateY = currentX * 5;
+                            chartContainer.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+                            // 3. PARALLAX MOVEMENT
+                            const moveX = currentX * 5;
+                            const moveY = currentY * 5;
+                            bars.forEach(bar => {
+                                bar.style.transform = `translate3d(${moveX}px, ${moveY}px, 10px)`;
+                            });
+
+                            // 6. RESET BEHAVIOR
+                            if (!isHovering && Math.abs(currentX) < 0.001 && Math.abs(currentY) < 0.001) {
+                                chartContainer.style.transform = '';
+                                bars.forEach(bar => bar.style.transform = '');
+                                rafId = null;
+                                return;
+                            }
+
+                            // 7. PERFORMANCE
+                            rafId = requestAnimationFrame(animate);
+                        }
+                    });
+                </script>"""
 
     # We need to replace from the "<!-- Premium Bar Chart Redesign -->" up to </section>
     start_tag = r'<!-- Premium Bar Chart Redesign -->'

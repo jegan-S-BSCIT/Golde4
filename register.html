@@ -113,6 +113,7 @@
             box-shadow: 0 0 10px rgba(239, 68, 68, 0.2) !important;
         }
     </style>
+    <link rel="stylesheet" href="assets/css/weighted-interaction.css" />
 </head>
 <body class="font-body min-h-screen flex flex-col relative overflow-x-hidden selection:bg-primary/30">
 
@@ -319,8 +320,7 @@
 
             // 3. API Communication
             try {
-                // Pointing strictly to root absolute path as requested for production
-                const response = await fetch('/signup.php', {
+                const response = await fetch('http://localhost:5000/api/auth/register', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -335,14 +335,14 @@
                 console.log("Data:", data);
 
                 // 4. Response Handling
-                if (response.status === 201 || data.status === 'success') {
+                if (response.status === 201 || data.success) {
                     // Success!
                     showMessage('success', 'Account created successfully! Redirecting...');
                     setTimeout(() => {
                         window.location.href = 'login.html';
                     }, 1500);
 
-                } else if (response.status === 409 || data.status === 'email_exists') {
+                } else if (response.status === 400 && data.message === 'Email already registered') {
                     // Conflict
                     showMessage('email_exists', data.message || 'This email is already registered.');
                     document.getElementById('email').classList.add('input-error');
@@ -373,5 +373,6 @@
             }
         }
     </script>
+    <script src="assets/js/weighted-interaction.js"></script>
 </body>
 </html>

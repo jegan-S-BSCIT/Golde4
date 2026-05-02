@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - GOLDe5</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="gold-text">GOLDe5</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="sip.html">SIP</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Content -->
+    <section style="padding: 100px 0 40px;">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <h1 style="text-align: center; font-size: 32px; font-weight: 700; margin-bottom: 10px;">My Profile</h1>
+                <p style="text-align: center; color: #666; margin-bottom: 40px;">Manage your account and KYC information</p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+                    <!-- User Details -->
+                    <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                        <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 20px;">Account Details</h3>
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required readonly style="background: #f5f5f5;">
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: 100%;">Update Profile</button>
+                            <div id="profileMessage"></div>
+                        </form>
+                    </div>
+
+                    <!-- KYC Section -->
+                    <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                        <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 20px;">KYC Verification</h3>
+                        <p style="color: #666; margin-bottom: 20px;">Complete your KYC to unlock full investment features</p>
+
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: 600;">Aadhaar Number</label>
+                            <input type="text" placeholder="Enter 12-digit Aadhaar" style="width: 100%; padding: 12px; border: 2px solid #cccccc; border-radius: 8px; margin-bottom: 15px;">
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: 600;">PAN Number</label>
+                            <input type="text" placeholder="Enter PAN (ABCDE1234F)" style="width: 100%; padding: 12px; border: 2px solid #cccccc; border-radius: 8px; margin-bottom: 15px;">
+                        </div>
+
+                        <button class="btn-primary" style="width: 100%; margin-bottom: 15px;">Submit KYC</button>
+
+                        <div style="background: #e8f5e8; color: #2e7d32; padding: 15px; border-radius: 8px; text-align: center;">
+                            <p style="margin: 0; font-weight: 600;">KYC Status: Pending</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-top: 40px;">
+                    <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 20px;">Security Settings</h3>
+
+                    <div style="margin-bottom: 30px;">
+                        <h4 style="font-size: 18px; font-weight: 600; margin-bottom: 15px;">Change Password</h4>
+                        <form id="passwordForm">
+                            <div class="form-group">
+                                <label for="currentPassword">Current Password</label>
+                                <input type="password" id="currentPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword">New Password</label>
+                                <input type="password" id="newPassword" required minlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm New Password</label>
+                                <input type="password" id="confirmPassword" required minlength="6">
+                            </div>
+                            <button type="submit" class="btn-primary">Change Password</button>
+                            <div id="passwordMessage"></div>
+                        </form>
+                    </div>
+
+                    <div style="border-top: 1px solid #eee; padding-top: 20px;">
+                        <h4 style="font-size: 18px; font-weight: 600; margin-bottom: 15px; color: #dc3545;">Danger Zone</h4>
+                        <p style="color: #666; margin-bottom: 15px;">Once you delete your account, there is no going back. Please be certain.</p>
+                        <button style="background: #dc3545; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer;">Delete Account</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        let userToken = localStorage.getItem('golde5_token');
+        let userData = JSON.parse(localStorage.getItem('golde5_user') || '{}');
+
+        // Check authentication
+        if (!userToken) {
+            window.location.href = 'login.html';
+        }
+
+        // Load user profile
+        function loadProfile() {
+            document.getElementById('name').value = userData.name || '';
+            document.getElementById('email').value = userData.email || '';
+        }
+
+        // Profile form submission
+        document.getElementById('profileForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const messageDiv = document.getElementById('profileMessage');
+
+            // In a real app, you'd have an API endpoint to update profile
+            // For now, just update local storage
+            userData.name = name;
+            localStorage.setItem('golde5_user', JSON.stringify(userData));
+
+            messageDiv.innerHTML = '<div style="color: #28a745; margin-top: 10px;">Profile updated successfully!</div>';
+            setTimeout(() => {
+                messageDiv.innerHTML = '';
+            }, 3000);
+        });
+
+        // Password change form
+        document.getElementById('passwordForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const messageDiv = document.getElementById('passwordMessage');
+
+            if (newPassword !== confirmPassword) {
+                messageDiv.innerHTML = '<div style="color: #dc3545; margin-top: 10px;">Passwords do not match</div>';
+                return;
+            }
+
+            if (newPassword.length < 6) {
+                messageDiv.innerHTML = '<div style="color: #dc3545; margin-top: 10px;">Password must be at least 6 characters</div>';
+                return;
+            }
+
+            // In a real app, you'd call an API to change password
+            messageDiv.innerHTML = '<div style="color: #28a745; margin-top: 10px;">Password changed successfully!</div>';
+            document.getElementById('passwordForm').reset();
+            setTimeout(() => {
+                messageDiv.innerHTML = '';
+            }, 3000);
+        });
+
+        function logout() {
+            localStorage.removeItem('golde5_token');
+            localStorage.removeItem('golde5_user');
+            window.location.href = 'index.html';
+        }
+
+        // Load profile on page load
+        loadProfile();
+    </script>
+</body>
+</html>

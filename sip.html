@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIP Investment - GOLDe5</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="gold-text">GOLDe5</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="sip.html">SIP</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SIP Content -->
+    <section style="padding: 100px 0 40px;">
+        <div class="container">
+            <div style="max-width: 600px; margin: 0 auto;">
+                <h1 style="text-align: center; font-size: 32px; font-weight: 700; margin-bottom: 10px;">Start Your SIP Investment</h1>
+                <p style="text-align: center; color: #666; margin-bottom: 40px;">Build wealth consistently with automated gold investments</p>
+
+                <div style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                    <form id="sipForm">
+                        <div class="form-group">
+                            <label for="sipType">SIP Frequency</label>
+                            <select id="sipType" required style="width: 100%; padding: 12px 15px; border: 2px solid #cccccc; border-radius: 8px; font-size: 16px;">
+                                <option value="">Select frequency</option>
+                                <option value="Daily">Daily (₹100 minimum)</option>
+                                <option value="Weekly">Weekly (₹500 minimum)</option>
+                                <option value="Monthly">Monthly (₹1000 minimum)</option>
+                                <option value="One-time">One-time Investment</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="amount">Investment Amount (₹)</label>
+                            <input type="number" id="amount" required min="100" placeholder="Enter amount" style="width: 100%; padding: 12px 15px; border: 2px solid #cccccc; border-radius: 8px; font-size: 16px;">
+                            <small style="color: #666; margin-top: 5px; display: block;">Minimum: ₹100</small>
+                        </div>
+
+                        <div id="goldPreview" style="background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 20px; display: none;">
+                            <p style="margin: 0; font-weight: 600;">You'll receive approximately <span id="goldAmount">0</span> grams of gold</p>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%; margin-bottom: 20px;">Start SIP Investment</button>
+
+                        <div id="message"></div>
+                    </form>
+                </div>
+
+                <!-- SIP Benefits -->
+                <div style="margin-top: 40px;">
+                    <h3 style="text-align: center; font-size: 24px; font-weight: 600; margin-bottom: 30px;">Why SIP with GOLDe5?</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                        <div style="text-align: center; padding: 20px;">
+                            <div style="font-size: 32px; margin-bottom: 10px;">📈</div>
+                            <h4 style="font-weight: 600; margin-bottom: 10px;">Rupee Cost Averaging</h4>
+                            <p style="color: #666;">Invest fixed amounts regularly to average out market volatility</p>
+                        </div>
+                        <div style="text-align: center; padding: 20px;">
+                            <div style="font-size: 32px; margin-bottom: 10px;">🤖</div>
+                            <h4 style="font-weight: 600; margin-bottom: 10px;">Automated Investing</h4>
+                            <p style="color: #666;">Set it and forget it - automatic deductions and investments</p>
+                        </div>
+                        <div style="text-align: center; padding: 20px;">
+                            <div style="font-size: 32px; margin-bottom: 10px;">💰</div>
+                            <h4 style="font-weight: 600; margin-bottom: 10px;">Start Small</h4>
+                            <p style="color: #666;">Begin with as little as ₹100 per day</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        let userToken = localStorage.getItem('golde5_token');
+        let userData = JSON.parse(localStorage.getItem('golde5_user') || '{}');
+
+        // Check authentication
+        if (!userToken) {
+            window.location.href = 'login.html';
+        }
+
+        // SIP type change handler
+        document.getElementById('sipType').addEventListener('change', function() {
+            const type = this.value;
+            const amountInput = document.getElementById('amount');
+            const preview = document.getElementById('goldPreview');
+
+            if (type === 'Daily') {
+                amountInput.min = 100;
+                amountInput.placeholder = 'Minimum ₹100';
+            } else if (type === 'Weekly') {
+                amountInput.min = 500;
+                amountInput.placeholder = 'Minimum ₹500';
+            } else if (type === 'Monthly') {
+                amountInput.min = 1000;
+                amountInput.placeholder = 'Minimum ₹1000';
+            } else if (type === 'One-time') {
+                amountInput.min = 100;
+                amountInput.placeholder = 'Minimum ₹100';
+            }
+
+            updateGoldPreview();
+        });
+
+        // Amount input handler
+        document.getElementById('amount').addEventListener('input', updateGoldPreview);
+
+        function updateGoldPreview() {
+            const amount = parseFloat(document.getElementById('amount').value) || 0;
+            const goldGrams = amount / 2000; // Assuming ₹2000 per gram
+            const preview = document.getElementById('goldPreview');
+            const goldAmount = document.getElementById('goldAmount');
+
+            if (amount > 0) {
+                goldAmount.textContent = goldGrams.toFixed(3);
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        // SIP form submission
+        document.getElementById('sipForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const type = document.getElementById('sipType').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+            const messageDiv = document.getElementById('message');
+
+            if (!type) {
+                messageDiv.innerHTML = '<div style="color: #dc3545; text-align: center;">Please select SIP frequency</div>';
+                return;
+            }
+
+            if (amount < 100) {
+                messageDiv.innerHTML = '<div style="color: #dc3545; text-align: center;">Minimum investment amount is ₹100</div>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/sip`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${userToken}`
+                    },
+                    body: JSON.stringify({ amount, type })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    messageDiv.innerHTML = '<div style="color: #28a745; text-align: center;">SIP investment created successfully!</div>';
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                } else {
+                    messageDiv.innerHTML = `<div style="color: #dc3545; text-align: center;">${data.message}</div>`;
+                }
+            } catch (error) {
+                messageDiv.innerHTML = '<div style="color: #dc3545; text-align: center;">Network error. Please try again.</div>';
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('golde5_token');
+            localStorage.removeItem('golde5_user');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
